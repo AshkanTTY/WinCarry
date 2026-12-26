@@ -1,0 +1,38 @@
+name: Publish WinCarry website
+on:
+  # Publish only when explicitly requested; ordinary backups stay private.
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Check source files
+        run: python3 scripts/verify-website.py website
+      - name: Prepare public metadata
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: python3 website/prepare.py "$SITE_URL"
+      - name: Check deployment output
+        run: python3 scripts/verify-website.py website --deployed
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

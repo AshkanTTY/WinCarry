@@ -1,0 +1,8 @@
+.build/
+build/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+Dependencies/
+__pycache__/

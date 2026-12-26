@@ -1,0 +1,14 @@
+{
+  "date" : "2026-12-26T05:32:42Z",
+  "developmentSigned" : true,
+  "fexLinked" : true,
+  "fexProbe" : "Not run on device",
+  "jitStatus" : "Native JIT verified",
+  "nativeJITVerified" : true,
+  "os" : "Version 27.0 (Build 24A437)",
+  "processID" : 1706,
+  "signingFlags" : 838873093,
+  "txm" : "Present",
+  "windowsRuntimeAvailable" : false,
+  "wineLoaderProbe" : "Wine PE loader test returned 42; Steam services remain unavailable"
+}

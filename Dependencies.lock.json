@@ -1,0 +1,20 @@
+{
+  "FEX": {
+    "url": "https://github.com/willfaust/FEX.git",
+    "revision": "1dc6ed4932bd231df1c53dd7b8043ffdee0ac34a",
+    "role": "FEX native CPU library, iOS port by Will Faust",
+    "license": "Upstream MIT; port modifications GPL-3.0-or-later with the supplied exception"
+  },
+  "Wine": {
+    "url": "https://github.com/willfaust/wine.git",
+    "revision": "abf22e09603014b8f55bb79bd1cf6badf96c34ca",
+    "role": "Wine ntdll DLL built and bundled for the restricted PE loader test; full iOS host services unfinished",
+    "license": "GPL-3.0-or-later for this port, bundled third-party files retain their own terms"
+  },
+  "StikJIT": {
+    "url": "https://github.com/StikDebug/StikJIT.git",
+    "revision": "a9ccad90c7a8cb547f77ff338890e6633a65ac43",
+    "role": "Integration protocol reference; no StikJIT framework bundled",
+    "license": "MPL-2.0"
+  }
+}

@@ -1,0 +1,22 @@
+[host-smoke] RW/RX pool prepared
+[host-smoke] ARM64 native proof: passed
+[WinCarry-FEX] Injected FEX initialization failure
+[WinCarry-FEX] configuration initialized
+[FEX] [cpuid] ml980 PerCPUData entries=1 host cpu now=0 source=getcpu -- brand-string/hybrid leaves subscript the table with the host cpu index; indices are wrapped into range
+[WinCarry-FEX] context created
+[WinCarry-FEX] dispatcher initialized
+[FEX] [TI-IC] createthread-enter
+[FEX] [TI-IC] threadstate-alloc
+[FEX] [TI-IC] lookupcache
+[FEX] [lookup-cache] ml606 mode=l1-only alloc=16MB live=1 cumulative=1 fleet_live=16MB (full-layout would be 272MB/cache)
+[FEX] [TI-IC] decoder
+[FEX] [TI-IC] passmanager
+[FEX] [TI-IC] jitcore
+[FEX] Failed to mprotect last page of code buffer.
+[FEX] [TI-IC] jitcore-done
+[WinCarry-FEX] guest thread created
+[FEX] [ir-topo] ml599b ARMED: entry checks ON (dfe+ra, cheap backward walk), sweep=off min-ssa=2048
+[FEX] Failed to mprotect last page of code buffer.
+[WinCarry-FEX] guest execution returned
+[WinCarry-FEX] guest RAX=42 RIP=1056d0005
+FEX exception cleanup and subsequent execution: 42

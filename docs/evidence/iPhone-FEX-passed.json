@@ -1,0 +1,13 @@
+{
+  "date" : "2026-12-26T05:11:21Z",
+  "developmentSigned" : true,
+  "fexLinked" : true,
+  "fexProbe" : "x64 probe returned 42; Windows execution remains untested",
+  "jitStatus" : "Native JIT verified",
+  "nativeJITVerified" : true,
+  "os" : "Version 27.0 (Build 24A437)",
+  "processID" : 1571,
+  "signingFlags" : 838873093,
+  "txm" : "Present",
+  "windowsRuntimeAvailable" : false
+}

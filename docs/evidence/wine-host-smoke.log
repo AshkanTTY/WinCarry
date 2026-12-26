@@ -1,0 +1,35 @@
+-- Clang version 21.0.0.21000401
+-- Has clang::preserve_all
+-- Apple platform detected — disabling jemalloc and rpmalloc
+-- xxHash build type: RELEASE
+-- Architecture: arm64
+-- {fmt} version: 12.1.0
+-- Build type: RELEASE
+CMake Warning (deprecated) at External/range-v3/CMakeLists.txt:8 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning at External/range-v3/cmake/ranges_env.cmake:92 (message):
+  [range-v3 warning]: unknown build type, defaults to release!
+Call Stack (most recent call first):
+  External/range-v3/CMakeLists.txt:24 (include)
+
+
+-- [range-v3]: C++ std=2a
+-- FEX version: 
+-- FEX commit: 1dc6ed4932bd231df1c53dd7b8043ffdee0ac34a
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/ashkan/Codex/PC-Vulkan/build/FEX-Host
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
+FEX libraries built. This does not build Wine or prove on-device execution.
+[host-smoke] RW/RX pool prepared
+[host-smoke] ARM64 native proof: passed
+Wine PE loader result on macOS: 42 (Wine PE loader test returned 42; Steam services remain unavailable)

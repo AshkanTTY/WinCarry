@@ -1,0 +1,16 @@
+{
+  "date" : "2026-12-26T06:00:57Z",
+  "developmentSigned" : true,
+  "fexLinked" : true,
+  "fexProbe" : "Not run on device",
+  "jitStatus" : "Native JIT verified",
+  "nativeJITVerified" : true,
+  "os" : "Version 27.0 (Build 24A437)",
+  "processID" : 1816,
+  "signingFlags" : 838873093,
+  "txm" : "Present",
+  "windowsRuntimeAvailable" : false,
+  "wineLoaderProbe" : "Not run on device",
+  "wineProcessProbe" : "x64 Windows code, Wine API and server events passed: 42; Steam startup unavailable",
+  "wineServerAndX64Verified" : true
+}

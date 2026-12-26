@@ -1,0 +1,597 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		026C6C13003875D8B485DB9D /* GuestNT.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8E7DBCD8EB4FC10DA3BFFFE4 /* GuestNT.cpp */; };
+		0564A28FDFFE2DB6BAD5C029 /* WineX64.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A70CB77F31C83B0856143DED /* WineX64.cpp */; };
+		18307F7F339BE10D6A852438 /* WineX64Diagnostic in Resources */ = {isa = PBXBuildFile; fileRef = F9129ACBF8E8F071F8C8047F /* WineX64Diagnostic */; };
+		1F8D4F5B6B4225257AD4DA5D /* LauncherUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5720D36F5E32A7939E2B78 /* LauncherUITests.swift */; };
+		3BF4208031341F32876D9AEF /* WinCarryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EABF35F9D866F98738739253 /* WinCarryApp.swift */; };
+		4812E8E448041BD03A804033 /* LauncherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1E653307FBA5482FB2DE542 /* LauncherView.swift */; };
+		4C495227EE98D9CAB5F86C30 /* GuestMemory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DC8163CED446B747FDFD0AA7 /* GuestMemory.cpp */; };
+		65D1F754ECC87DE5B8B0F71C /* WineServerAssets in Resources */ = {isa = PBXBuildFile; fileRef = 51D0DDA18DE0BE40085645E5 /* WineServerAssets */; };
+		72EAB79E62D7EF8E2383BF7A /* LauncherModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42C76C9EC8947BE529A14E3 /* LauncherModel.swift */; };
+		74488E868E233E26A2B6B8A3 /* WineHost.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 50C4361C6A2CB24F0CB98115 /* WineHost.cpp */; };
+		7D800B322E73D840B816386D /* ServerSimulator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FEEFE1880BA76666ACE053A7 /* ServerSimulator.cpp */; };
+		8C56ECBDA3616EBF5FF0B4B4 /* GuestProcess.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 99241FCE4E345B95CB0EDB30 /* GuestProcess.cpp */; };
+		99A7DA21B43BB40561849157 /* WineDiagnostic in Resources */ = {isa = PBXBuildFile; fileRef = D8F7D1963C585AAFC249A468 /* WineDiagnostic */; };
+		9A9B994A615E8E9952AA752C /* Licenses in Resources */ = {isa = PBXBuildFile; fileRef = 5E7E1947B3D5995FEE036A6B /* Licenses */; };
+		B6B72C4CB73D9526797F40CC /* JITCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73DB369C4B1C1CDD4D0418FF /* JITCoordinator.swift */; };
+		BDF024F5A1371896854B3A72 /* DriveBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34EF104F8E0842448A46515E /* DriveBrowserView.swift */; };
+		C7045E8CC392407AF690D549 /* WinCarryCore in Frameworks */ = {isa = PBXBuildFile; productRef = 95D97EB1DA5320092720DE09 /* WinCarryCore */; };
+		CB8C29FD0D0E40165A094B6B /* FEXProbe.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F1AB5F674BE2368FD76302E2 /* FEXProbe.cpp */; };
+		CB9B7AD7C46A937C4A79E750 /* WineStartupDiagnostic in Resources */ = {isa = PBXBuildFile; fileRef = 4C24D5A888B7064BE1051697 /* WineStartupDiagnostic */; };
+		E48EB6B27DE7EBB9BB89E591 /* GuestFiles.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7B9AD25A0462CA4AB478DD83 /* GuestFiles.cpp */; };
+		E894990B185AC621D632D75D /* PEImage.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 944CA037AE88EC8718016F71 /* PEImage.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E34B8366C019856EDEB33198 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6907BB05E9397C588DD0660 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 39D76EDD9F5DDA7358C1EB69;
+			remoteInfo = WinCarry;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1B5CB9A10A2E256578391D34 /* FEXProbe.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FEXProbe.h; sourceTree = "<group>"; };
+		34EF104F8E0842448A46515E /* DriveBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveBrowserView.swift; sourceTree = "<group>"; };
+		3D27E225484AB8774C7E607C /* WineHost.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WineHost.h; sourceTree = "<group>"; };
+		4011A847E3CA15E1DF416C42 /* GuestProcess.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GuestProcess.h; sourceTree = "<group>"; };
+		4C24D5A888B7064BE1051697 /* WineStartupDiagnostic */ = {isa = PBXFileReference; lastKnownFileType = folder; name = WineStartupDiagnostic; path = build/WineStartupDiagnostic; sourceTree = SOURCE_ROOT; };
+		50C4361C6A2CB24F0CB98115 /* WineHost.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WineHost.cpp; sourceTree = "<group>"; };
+		51D0DDA18DE0BE40085645E5 /* WineServerAssets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = WineServerAssets; path = build/WineServerAssets; sourceTree = SOURCE_ROOT; };
+		521407DFEB76F3321051AAFC /* RuntimeLock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RuntimeLock.h; sourceTree = "<group>"; };
+		5E7E1947B3D5995FEE036A6B /* Licenses */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Licenses; path = Resources/Licenses; sourceTree = SOURCE_ROOT; };
+		73DB369C4B1C1CDD4D0418FF /* JITCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JITCoordinator.swift; sourceTree = "<group>"; };
+		7B9AD25A0462CA4AB478DD83 /* GuestFiles.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GuestFiles.cpp; sourceTree = "<group>"; };
+		859C47B9A955F2AACDC289E1 /* PEImage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PEImage.h; sourceTree = "<group>"; };
+		8E7DBCD8EB4FC10DA3BFFFE4 /* GuestNT.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GuestNT.cpp; sourceTree = "<group>"; };
+		944CA037AE88EC8718016F71 /* PEImage.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PEImage.cpp; sourceTree = "<group>"; };
+		99241FCE4E345B95CB0EDB30 /* GuestProcess.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GuestProcess.cpp; sourceTree = "<group>"; };
+		9D5720D36F5E32A7939E2B78 /* LauncherUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LauncherUITests.swift; sourceTree = "<group>"; };
+		A1E653307FBA5482FB2DE542 /* LauncherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LauncherView.swift; sourceTree = "<group>"; };
+		A70CB77F31C83B0856143DED /* WineX64.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WineX64.cpp; sourceTree = "<group>"; };
+		D8F7D1963C585AAFC249A468 /* WineDiagnostic */ = {isa = PBXFileReference; lastKnownFileType = folder; name = WineDiagnostic; path = build/WineDiagnostic; sourceTree = SOURCE_ROOT; };
+		D93DB80C4784D1BDAA612446 /* GuestMemory.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GuestMemory.h; sourceTree = "<group>"; };
+		DC8163CED446B747FDFD0AA7 /* GuestMemory.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GuestMemory.cpp; sourceTree = "<group>"; };
+		E38D02402D158EC798D1DA34 /* PC-Vulkan */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "PC-Vulkan"; path = .; sourceTree = SOURCE_ROOT; };
+		E42C76C9EC8947BE529A14E3 /* LauncherModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LauncherModel.swift; sourceTree = "<group>"; };
+		EA84AF300CBAACD73334CD88 /* WinCarryUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WinCarryUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EABF35F9D866F98738739253 /* WinCarryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WinCarryApp.swift; sourceTree = "<group>"; };
+		EEDB09DD7B9740C4C23ED862 /* GuestNT.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GuestNT.h; sourceTree = "<group>"; };
+		F1AB5F674BE2368FD76302E2 /* FEXProbe.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FEXProbe.cpp; sourceTree = "<group>"; };
+		F8982A42C43E18A520037405 /* WinCarry.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WinCarry.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F9129ACBF8E8F071F8C8047F /* WineX64Diagnostic */ = {isa = PBXFileReference; lastKnownFileType = folder; name = WineX64Diagnostic; path = build/WineX64Diagnostic; sourceTree = SOURCE_ROOT; };
+		FEEFE1880BA76666ACE053A7 /* ServerSimulator.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ServerSimulator.cpp; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FD92BDB65F386DBF6F8B33D4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C7045E8CC392407AF690D549 /* WinCarryCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2B4AA33D6AA94CAF77E6141E /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				E38D02402D158EC798D1DA34 /* PC-Vulkan */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		3488C44B70E05D8F2CDB429B /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				9D5720D36F5E32A7939E2B78 /* LauncherUITests.swift */,
+			);
+			name = UI;
+			path = Tests/UI;
+			sourceTree = "<group>";
+		};
+		51F5A97C855E1CC590153287 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				34EF104F8E0842448A46515E /* DriveBrowserView.swift */,
+				73DB369C4B1C1CDD4D0418FF /* JITCoordinator.swift */,
+				E42C76C9EC8947BE529A14E3 /* LauncherModel.swift */,
+				A1E653307FBA5482FB2DE542 /* LauncherView.swift */,
+				EABF35F9D866F98738739253 /* WinCarryApp.swift */,
+			);
+			name = App;
+			path = Sources/App;
+			sourceTree = "<group>";
+		};
+		866A9668B25146FB4436C692 /* Runtime */ = {
+			isa = PBXGroup;
+			children = (
+				F1AB5F674BE2368FD76302E2 /* FEXProbe.cpp */,
+				1B5CB9A10A2E256578391D34 /* FEXProbe.h */,
+				7B9AD25A0462CA4AB478DD83 /* GuestFiles.cpp */,
+				DC8163CED446B747FDFD0AA7 /* GuestMemory.cpp */,
+				D93DB80C4784D1BDAA612446 /* GuestMemory.h */,
+				8E7DBCD8EB4FC10DA3BFFFE4 /* GuestNT.cpp */,
+				EEDB09DD7B9740C4C23ED862 /* GuestNT.h */,
+				99241FCE4E345B95CB0EDB30 /* GuestProcess.cpp */,
+				4011A847E3CA15E1DF416C42 /* GuestProcess.h */,
+				944CA037AE88EC8718016F71 /* PEImage.cpp */,
+				859C47B9A955F2AACDC289E1 /* PEImage.h */,
+				521407DFEB76F3321051AAFC /* RuntimeLock.h */,
+				FEEFE1880BA76666ACE053A7 /* ServerSimulator.cpp */,
+				50C4361C6A2CB24F0CB98115 /* WineHost.cpp */,
+				3D27E225484AB8774C7E607C /* WineHost.h */,
+				A70CB77F31C83B0856143DED /* WineX64.cpp */,
+			);
+			name = Runtime;
+			path = Sources/Runtime;
+			sourceTree = "<group>";
+		};
+		937859034DF1685677D9CC80 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F8982A42C43E18A520037405 /* WinCarry.app */,
+				EA84AF300CBAACD73334CD88 /* WinCarryUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C9B4D0781483CC386870E5D9 = {
+			isa = PBXGroup;
+			children = (
+				5E7E1947B3D5995FEE036A6B /* Licenses */,
+				D8F7D1963C585AAFC249A468 /* WineDiagnostic */,
+				51D0DDA18DE0BE40085645E5 /* WineServerAssets */,
+				4C24D5A888B7064BE1051697 /* WineStartupDiagnostic */,
+				F9129ACBF8E8F071F8C8047F /* WineX64Diagnostic */,
+				51F5A97C855E1CC590153287 /* App */,
+				2B4AA33D6AA94CAF77E6141E /* Packages */,
+				866A9668B25146FB4436C692 /* Runtime */,
+				3488C44B70E05D8F2CDB429B /* UI */,
+				937859034DF1685677D9CC80 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		39D76EDD9F5DDA7358C1EB69 /* WinCarry */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D0F098FFFD973679C3ABD19C /* Build configuration list for PBXNativeTarget "WinCarry" */;
+			buildPhases = (
+				309A334105797E86F02E6E94 /* Sources */,
+				AFD71A3309050149C015F179 /* Resources */,
+				FD92BDB65F386DBF6F8B33D4 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WinCarry;
+			packageProductDependencies = (
+				95D97EB1DA5320092720DE09 /* WinCarryCore */,
+			);
+			productName = WinCarry;
+			productReference = F8982A42C43E18A520037405 /* WinCarry.app */;
+			productType = "com.apple.product-type.application";
+		};
+		85DCF9DF970B3876C9C6CE78 /* WinCarryUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 44E3B43879E29EB366E634F3 /* Build configuration list for PBXNativeTarget "WinCarryUITests" */;
+			buildPhases = (
+				464578953732DE55EC390EA1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CFFCE265B51834A2DBC94F49 /* PBXTargetDependency */,
+			);
+			name = WinCarryUITests;
+			packageProductDependencies = (
+			);
+			productName = WinCarryUITests;
+			productReference = EA84AF300CBAACD73334CD88 /* WinCarryUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E6907BB05E9397C588DD0660 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					85DCF9DF970B3876C9C6CE78 = {
+						TestTargetID = 39D76EDD9F5DDA7358C1EB69;
+					};
+				};
+			};
+			buildConfigurationList = 60D4FD5FB55D55217E421442 /* Build configuration list for PBXProject "WinCarry" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C9B4D0781483CC386870E5D9;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0EE9EFC3AC58491294022689 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 937859034DF1685677D9CC80 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				39D76EDD9F5DDA7358C1EB69 /* WinCarry */,
+				85DCF9DF970B3876C9C6CE78 /* WinCarryUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AFD71A3309050149C015F179 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9A9B994A615E8E9952AA752C /* Licenses in Resources */,
+				99A7DA21B43BB40561849157 /* WineDiagnostic in Resources */,
+				65D1F754ECC87DE5B8B0F71C /* WineServerAssets in Resources */,
+				CB9B7AD7C46A937C4A79E750 /* WineStartupDiagnostic in Resources */,
+				18307F7F339BE10D6A852438 /* WineX64Diagnostic in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		309A334105797E86F02E6E94 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BDF024F5A1371896854B3A72 /* DriveBrowserView.swift in Sources */,
+				CB8C29FD0D0E40165A094B6B /* FEXProbe.cpp in Sources */,
+				E48EB6B27DE7EBB9BB89E591 /* GuestFiles.cpp in Sources */,
+				4C495227EE98D9CAB5F86C30 /* GuestMemory.cpp in Sources */,
+				026C6C13003875D8B485DB9D /* GuestNT.cpp in Sources */,
+				8C56ECBDA3616EBF5FF0B4B4 /* GuestProcess.cpp in Sources */,
+				B6B72C4CB73D9526797F40CC /* JITCoordinator.swift in Sources */,
+				72EAB79E62D7EF8E2383BF7A /* LauncherModel.swift in Sources */,
+				4812E8E448041BD03A804033 /* LauncherView.swift in Sources */,
+				E894990B185AC621D632D75D /* PEImage.cpp in Sources */,
+				7D800B322E73D840B816386D /* ServerSimulator.cpp in Sources */,
+				3BF4208031341F32876D9AEF /* WinCarryApp.swift in Sources */,
+				74488E868E233E26A2B6B8A3 /* WineHost.cpp in Sources */,
+				0564A28FDFFE2DB6BAD5C029 /* WineX64.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		464578953732DE55EC390EA1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F8D4F5B6B4225257AD4DA5D /* LauncherUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CFFCE265B51834A2DBC94F49 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 39D76EDD9F5DDA7358C1EB69 /* WinCarry */;
+			targetProxy = E34B8366C019856EDEB33198 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		195A321ABB6A3334F5A7CD8D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.pcvulkan.launcher.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WinCarry;
+			};
+			name = Release;
+		};
+		264D5C0D6FF144B84C36EDEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3E14B41BDC6F6AAA65C29E9E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CODE_SIGN_ENTITLEMENTS = Config/WinCarry.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/Native/include",
+					"$(SRCROOT)/Sources/WineHost",
+				);
+				"HEADER_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(SRCROOT)/Dependencies/FEX/FEXCore/include",
+					"$(SRCROOT)/Dependencies/FEX/External/FEXHeaderUtils",
+					"$(SRCROOT)/Dependencies/FEX/External/fmt/include",
+					"$(SRCROOT)/Dependencies/FEX/External/unordered_dense/include",
+					"$(SRCROOT)/build/FEX-iOS/include",
+				);
+				INFOPLIST_FILE = Config/Info.plist;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]" = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"OTHER_CPLUSPLUSFLAGS[sdk=iphoneos*]" = "$(inherited) -DARCHITECTURE_arm64=1";
+				"OTHER_LDFLAGS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(SRCROOT)/build/WineServer-ios/libWinCarryWineServer.a",
+					"$(SRCROOT)/build/FEX-iOS/FEXCore/Source/libFEXCore.a",
+					"$(SRCROOT)/build/FEX-iOS/FEXCore/Source/libFEXCore_Base.a",
+					"$(SRCROOT)/build/FEX-iOS/FEXCore/Source/libJemallocLibs.a",
+					"$(SRCROOT)/build/FEX-iOS/External/fmt/libfmt.a",
+					"$(SRCROOT)/build/FEX-iOS/External/cephes/libcephes_128bit.a",
+					"$(SRCROOT)/build/FEX-iOS/External/SoftFloat-3e/libsoftfloat_3e.a",
+					"$(SRCROOT)/build/FEX-iOS/External/xxhash/cmake_unofficial/libxxhash.a",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.pcvulkan.launcher;
+				PRODUCT_NAME = WinCarry;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "Config/WinCarry-Bridging.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		891CDBE03D2578A40AE823E1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CODE_SIGN_ENTITLEMENTS = Config/WinCarry.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/Native/include",
+					"$(SRCROOT)/Sources/WineHost",
+				);
+				"HEADER_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(SRCROOT)/Dependencies/FEX/FEXCore/include",
+					"$(SRCROOT)/Dependencies/FEX/External/FEXHeaderUtils",
+					"$(SRCROOT)/Dependencies/FEX/External/fmt/include",
+					"$(SRCROOT)/Dependencies/FEX/External/unordered_dense/include",
+					"$(SRCROOT)/build/FEX-iOS/include",
+				);
+				INFOPLIST_FILE = Config/Info.plist;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]" = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"OTHER_CPLUSPLUSFLAGS[sdk=iphoneos*]" = "$(inherited) -DARCHITECTURE_arm64=1";
+				"OTHER_LDFLAGS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(SRCROOT)/build/WineServer-ios/libWinCarryWineServer.a",
+					"$(SRCROOT)/build/FEX-iOS/FEXCore/Source/libFEXCore.a",
+					"$(SRCROOT)/build/FEX-iOS/FEXCore/Source/libFEXCore_Base.a",
+					"$(SRCROOT)/build/FEX-iOS/FEXCore/Source/libJemallocLibs.a",
+					"$(SRCROOT)/build/FEX-iOS/External/fmt/libfmt.a",
+					"$(SRCROOT)/build/FEX-iOS/External/cephes/libcephes_128bit.a",
+					"$(SRCROOT)/build/FEX-iOS/External/SoftFloat-3e/libsoftfloat_3e.a",
+					"$(SRCROOT)/build/FEX-iOS/External/xxhash/cmake_unofficial/libxxhash.a",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.pcvulkan.launcher;
+				PRODUCT_NAME = WinCarry;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "Config/WinCarry-Bridging.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9DA3ECFA589CB018F215CBCA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C09DA0A03106CD40A573117A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.pcvulkan.launcher.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WinCarry;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		44E3B43879E29EB366E634F3 /* Build configuration list for PBXNativeTarget "WinCarryUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C09DA0A03106CD40A573117A /* Debug */,
+				195A321ABB6A3334F5A7CD8D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		60D4FD5FB55D55217E421442 /* Build configuration list for PBXProject "WinCarry" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9DA3ECFA589CB018F215CBCA /* Debug */,
+				264D5C0D6FF144B84C36EDEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D0F098FFFD973679C3ABD19C /* Build configuration list for PBXNativeTarget "WinCarry" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E14B41BDC6F6AAA65C29E9E /* Debug */,
+				891CDBE03D2578A40AE823E1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0EE9EFC3AC58491294022689 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		95D97EB1DA5320092720DE09 /* WinCarryCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WinCarryCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E6907BB05E9397C588DD0660 /* Project object */;
+}

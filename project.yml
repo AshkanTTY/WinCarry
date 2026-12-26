@@ -1,0 +1,81 @@
+name: WinCarry
+options:
+  bundleIdPrefix: dev.pcvulkan
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  WinCarryCore:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  WinCarry:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/App
+      - Sources/Runtime
+      - path: Resources/Licenses
+        type: folder
+      - path: build/WineDiagnostic
+        type: folder
+        buildPhase: resources
+      - path: build/WineX64Diagnostic
+        type: folder
+        buildPhase: resources
+      - path: build/WineServerAssets
+        type: folder
+        buildPhase: resources
+      - path: build/WineStartupDiagnostic
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: WinCarryCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.pcvulkan.launcher
+        PRODUCT_NAME: WinCarry
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Config/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/WinCarry.entitlements
+        SWIFT_OBJC_BRIDGING_HEADER: Config/WinCarry-Bridging.h
+        CLANG_CXX_LANGUAGE_STANDARD: c++20
+        HEADER_SEARCH_PATHS:
+          - $(SRCROOT)/Sources/Native/include
+          - $(SRCROOT)/Sources/WineHost
+        "HEADER_SEARCH_PATHS[sdk=iphoneos*]":
+          - $(inherited)
+          - $(SRCROOT)/Dependencies/FEX/FEXCore/include
+          - $(SRCROOT)/Dependencies/FEX/External/FEXHeaderUtils
+          - $(SRCROOT)/Dependencies/FEX/External/fmt/include
+          - $(SRCROOT)/Dependencies/FEX/External/unordered_dense/include
+          - $(SRCROOT)/build/FEX-iOS/include
+        "OTHER_CPLUSPLUSFLAGS[sdk=iphoneos*]": $(inherited) -DARCHITECTURE_arm64=1
+        "IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]": "18.0"
+        "OTHER_LDFLAGS[sdk=iphoneos*]":
+          - $(inherited)
+          - $(SRCROOT)/build/WineServer-ios/libWinCarryWineServer.a
+          - $(SRCROOT)/build/FEX-iOS/FEXCore/Source/libFEXCore.a
+          - $(SRCROOT)/build/FEX-iOS/FEXCore/Source/libFEXCore_Base.a
+          - $(SRCROOT)/build/FEX-iOS/FEXCore/Source/libJemallocLibs.a
+          - $(SRCROOT)/build/FEX-iOS/External/fmt/libfmt.a
+          - $(SRCROOT)/build/FEX-iOS/External/cephes/libcephes_128bit.a
+          - $(SRCROOT)/build/FEX-iOS/External/SoftFloat-3e/libsoftfloat_3e.a
+          - $(SRCROOT)/build/FEX-iOS/External/xxhash/cmake_unofficial/libxxhash.a
+          - -lc++
+    scheme:
+      testTargets:
+        - WinCarryUITests
+  WinCarryUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - Tests/UI
+    dependencies:
+      - target: WinCarry
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: dev.pcvulkan.launcher.uitests

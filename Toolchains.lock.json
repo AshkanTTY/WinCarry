@@ -1,0 +1,9 @@
+{
+  "llvm-mingw": {
+    "version": "20261215",
+    "archive": "llvm-mingw-20261215-ucrt-macos-universal.tar.xz",
+    "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-macos-universal.tar.xz",
+    "sha256": "b4351e7d29b9b0a706802a29e9006b0c617e06608d8d781d521d463c783bf46c",
+    "role": "Build-only official Windows cross-compiler; not bundled in WinCarry"
+  }
+}

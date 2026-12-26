@@ -1,0 +1,12 @@
+[submodule "Dependencies/FEX"]
+	path = Dependencies/FEX
+	url = https://github.com/willfaust/FEX.git
+	branch = ios-port-2607
+[submodule "Dependencies/StikJIT"]
+	path = Dependencies/StikJIT
+	url = https://github.com/StikDebug/StikJIT.git
+	branch = main
+[submodule "Dependencies/Wine"]
+	path = Dependencies/Wine
+	url = https://github.com/willfaust/wine.git
+	branch = ios-build
