@@ -110,6 +110,15 @@ int main() {
         assert(data.exportedWritableData("RtlCompareMemory",8)==0x3180);
         rejects([&]{data.exportedFunction("RtlCompareMemory");});
         rejects([&]{data.exportedWritableData("RtlCompareMemory",129);});}
+    // Shared metadata rebinding requires one aligned pointer in writable,
+    // non-executable data, never an unbounded byte-pattern patch.
+    {auto data=file;put(data,0x98+240+2*40+36,0xc0000040);put(data,0x980,0x7ffe0000,8);
+        put(data,0x480,0x7ffe0000,8); // Code occurrence must be ignored.
+        assert(wincarry::PEImage::parse(data).uniqueWritablePointer(0x7ffe0000)==0x3180);
+        auto missing=data;put(missing,0x980,0,8);rejects([&]{wincarry::PEImage::parse(missing).uniqueWritablePointer(0x7ffe0000);});
+        auto duplicate=data;put(duplicate,0x988,0x7ffe0000,8);rejects([&]{wincarry::PEImage::parse(duplicate).uniqueWritablePointer(0x7ffe0000);});
+        auto readonly=data;put(readonly,0x98+240+2*40+36,0x40000040);rejects([&]{wincarry::PEImage::parse(readonly).uniqueWritablePointer(0x7ffe0000);});
+        auto unaligned=data;put(unaligned,0x980,0,8);put(unaligned,0x981,0x7ffe0000,8);rejects([&]{wincarry::PEImage::parse(unaligned).uniqueWritablePointer(0x7ffe0000);});}
     // TLS directory and pointers are validated after relocation/import setup.
     auto tlsFile=fixture();
     put(tlsFile,0x98+112+9*8,0x4100); put(tlsFile,0x98+116+9*8,40);

@@ -1,0 +1,836 @@
+[host-smoke] RW/RX pool prepared
+[host-smoke] ARM64 native proof: passed
+[WinCarry-Module] ntdll.dll base=117180000 preferred=170000000
+[WinCarry-Module] wine-interactive.exe base=110780000 preferred=140000000
+[WinCarry-FEX] configuration initialized
+[FEX] [cpuid] ml980 PerCPUData entries=1 host cpu now=0 source=getcpu -- brand-string/hybrid leaves subscript the table with the host cpu index; indices are wrapped into range
+[WinCarry-FEX] context created
+[WinCarry-FEX] dispatcher initialized
+[FEX] [TI-IC] createthread-enter
+[FEX] [TI-IC] threadstate-alloc
+[FEX] [TI-IC] lookupcache
+[FEX] [lookup-cache] ml606 mode=l1-only alloc=16MB live=1 cumulative=1 fleet_live=16MB (full-layout would be 272MB/cache)
+[FEX] [TI-IC] decoder
+[FEX] [TI-IC] passmanager
+[FEX] [TI-IC] jitcore
+[FEX] Failed to mprotect last page of code buffer.
+[FEX] [TI-IC] jitcore-done
+[WinCarry-FEX] guest thread created
+[FEX] [ir-topo] ml599b ARMED: entry checks ON (dfe+ra, cheap backward walk), sweep=off min-ssa=2048
+[FEX] Failed to mprotect last page of code buffer.
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] NtFreeVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtQueryVolumeInformationFile -> 00000000
+[FEX] Failed to mprotect last page of code buffer.
+[WinCarry-NT] NtOpenKey -> c0000034
+[WinCarry-NT] NtQuerySystemInformation -> 00000000
+[WinCarry-NT] NtQueryInformationToken -> 00000000
+[WinCarry-NT] NtCreateKey -> 00000000
+[WinCarry-NT] NtOpenKey -> c0000034
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtOpenKey -> c0000034
+[WinCarry-NT] NtOpenKey -> c0000034
+[WinCarry-NT] NtOpenDirectoryObject -> c0000034
+[WinCarry-NT] NtQueryInformationProcess -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtFsControlFile -> c00000bb
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtQuerySection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-ImageView] base=11a890000 size=158000 preferred=178000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtFsControlFile -> c00000bb
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtQuerySection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-ImageView] base=11b3f0000 size=4cc000 preferred=174000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtOpenFile -> c00000bb
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryDefaultLocale -> 00000000
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtFsControlFile -> c00000bb
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtQuerySection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-ImageView] base=11c380000 size=4a8000 preferred=180000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtFsControlFile -> c00000bb
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtQuerySection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-ImageView] base=11cc10000 size=1dc000 preferred=180000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtAreMappedFilesTheSame -> c00000d4
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtFsControlFile -> c00000bb
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtQuerySection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-ImageView] base=11cfb0000 size=c8000 preferred=180000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtAreMappedFilesTheSame -> c00000d4
+[WinCarry-NT] NtAreMappedFilesTheSame -> c00000d4
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtFsControlFile -> c00000bb
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtQuerySection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-ImageView] base=11d150000 size=5c000 preferred=180000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtAreMappedFilesTheSame -> c00000d4
+[WinCarry-NT] NtAreMappedFilesTheSame -> c00000d4
+[WinCarry-NT] NtAreMappedFilesTheSame -> c00000d4
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtFsControlFile -> c00000bb
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtQuerySection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-ImageView] base=11d860000 size=330000 preferred=180000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtFsControlFile -> c00000bb
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtQuerySection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-ImageView] base=11e110000 size=2a0000 preferred=180000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtFsControlFile -> c00000bb
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtQuerySection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-ImageView] base=11e470000 size=40000 preferred=180000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtQueryInformationProcess -> 00000000
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] NtQueryDefaultLocale -> 00000000
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] NtCreateKey -> 00000000
+[WinCarry-NT] NtCreateKey -> c0000034
+[WinCarry-NT] NtOpenKeyEx -> c0000034
+[WinCarry-NT] NtCreateKey -> c000000d
+[WinCarry-NT] NtCreateKey -> c0000034
+[WinCarry-NT] NtOpenKeyEx -> c0000034
+[WinCarry-NT] NtCreateKey -> c000000d
+[WinCarry-NT] NtQueryInformationToken -> 00000000
+[WinCarry-NT] NtCreateKey -> 00000000
+[WinCarry-NT] NtCreateKey -> c0000034
+[WinCarry-NT] NtOpenKeyEx -> c0000034
+[WinCarry-NT] NtCreateKey -> c000000d
+[WinCarry-NT] NtQuerySystemInformation -> 00000000
+[WinCarry-NT] NtQuerySystemInformation -> 00000000
+[FEX] [JITPOOL_RIP #1] GuestRIP=0x11d8fb8f0 (HOST PC LEAKED INTO STATE.RIP)  State.rip=0x11d8fb8f0 callret_sp=0x118877f70 Frame=0x629000006140  pool=0x11c000000..0x12e000000
+[FEX] [JITPOOL_RIP #1]   callret[+0x0] = {pc=0x1171abcc8, ret=0x10c07f168}
+[FEX] [JITPOOL_RIP #1]   callret[+0x10] = {pc=0x1171b1014, ret=0x10c07eb8c}
+[FEX] [JITPOOL_RIP #1]   callret[+0x20] = {pc=0x1171ae743, ret=0x10c07df90}
+[FEX] [JITPOOL_RIP #1]   callret[+0x30] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #1]   callret[+0x40] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #1]   callret[+0x50] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #1]   callret[+0x60] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #1]   callret[+0x70] = {pc=0x1171b2059, ret=0x10c03da04}
+[FEX] [JITPOOL_RIP #2] GuestRIP=0x11d89e630 (HOST PC LEAKED INTO STATE.RIP)  State.rip=0x11d8fb8f0 callret_sp=0x118877f60 Frame=0x629000006140  pool=0x11c000000..0x12e000000
+[FEX] [JITPOOL_RIP #2]   callret[+0x0] = {pc=0x11d8fb982, ret=0x10c094a9c}
+[FEX] [JITPOOL_RIP #2]   callret[+0x10] = {pc=0x1171abcc8, ret=0x10c07f168}
+[FEX] [JITPOOL_RIP #2]   callret[+0x20] = {pc=0x1171b1014, ret=0x10c07eb8c}
+[FEX] [JITPOOL_RIP #2]   callret[+0x30] = {pc=0x1171ae743, ret=0x10c07df90}
+[FEX] [JITPOOL_RIP #2]   callret[+0x40] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #2]   callret[+0x50] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #2]   callret[+0x60] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #2]   callret[+0x70] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #3] GuestRIP=0x11d89e890 (HOST PC LEAKED INTO STATE.RIP)  State.rip=0x11d8fb8f0 callret_sp=0x118877f50 Frame=0x629000006140  pool=0x11c000000..0x12e000000
+[FEX] [JITPOOL_RIP #3]   callret[+0x0] = {pc=0x11d89e6b7, ret=0x10c094d68}
+[FEX] [JITPOOL_RIP #3]   callret[+0x10] = {pc=0x11d8fb982, ret=0x10c094a9c}
+[FEX] [JITPOOL_RIP #3]   callret[+0x20] = {pc=0x1171abcc8, ret=0x10c07f168}
+[FEX] [JITPOOL_RIP #3]   callret[+0x30] = {pc=0x1171b1014, ret=0x10c07eb8c}
+[FEX] [JITPOOL_RIP #3]   callret[+0x40] = {pc=0x1171ae743, ret=0x10c07df90}
+[FEX] [JITPOOL_RIP #3]   callret[+0x50] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #3]   callret[+0x60] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #3]   callret[+0x70] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #4] GuestRIP=0x11d8fbaf0 (HOST PC LEAKED INTO STATE.RIP)  State.rip=0x11d8fb8f0 callret_sp=0x118877f40 Frame=0x629000006140  pool=0x11c000000..0x12e000000
+[FEX] [JITPOOL_RIP #4]   callret[+0x0] = {pc=0x11d89e8c5, ret=0x10c094f2c}
+[FEX] [JITPOOL_RIP #4]   callret[+0x10] = {pc=0x11d89e6b7, ret=0x10c094d68}
+[FEX] [JITPOOL_RIP #4]   callret[+0x20] = {pc=0x11d8fb982, ret=0x10c094a9c}
+[FEX] [JITPOOL_RIP #4]   callret[+0x30] = {pc=0x1171abcc8, ret=0x10c07f168}
+[FEX] [JITPOOL_RIP #4]   callret[+0x40] = {pc=0x1171b1014, ret=0x10c07eb8c}
+[FEX] [JITPOOL_RIP #4]   callret[+0x50] = {pc=0x1171ae743, ret=0x10c07df90}
+[FEX] [JITPOOL_RIP #4]   callret[+0x60] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #4]   callret[+0x70] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #5] GuestRIP=0x11d89e780 (HOST PC LEAKED INTO STATE.RIP)  State.rip=0x11d89e780 callret_sp=0x118877f60 Frame=0x629000006140  pool=0x11c000000..0x12e000000
+[FEX] [JITPOOL_RIP #5]   callret[+0x0] = {pc=0x11d8fb982, ret=0x10c094a9c}
+[FEX] [JITPOOL_RIP #5]   callret[+0x10] = {pc=0x1171abcc8, ret=0x10c07f168}
+[FEX] [JITPOOL_RIP #5]   callret[+0x20] = {pc=0x1171b1014, ret=0x10c07eb8c}
+[FEX] [JITPOOL_RIP #5]   callret[+0x30] = {pc=0x1171ae743, ret=0x10c07df90}
+[FEX] [JITPOOL_RIP #5]   callret[+0x40] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #5]   callret[+0x50] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #5]   callret[+0x60] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #5]   callret[+0x70] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #6] GuestRIP=0x11d87a2b0 (HOST PC LEAKED INTO STATE.RIP)  State.rip=0x11d89e780 callret_sp=0x118877f50 Frame=0x629000006140  pool=0x11c000000..0x12e000000
+[FEX] [JITPOOL_RIP #6]   callret[+0x0] = {pc=0x11d89e788, ret=0x10c09519c}
+[FEX] [JITPOOL_RIP #6]   callret[+0x10] = {pc=0x11d8fb982, ret=0x10c094a9c}
+[FEX] [JITPOOL_RIP #6]   callret[+0x20] = {pc=0x1171abcc8, ret=0x10c07f168}
+[FEX] [JITPOOL_RIP #6]   callret[+0x30] = {pc=0x1171b1014, ret=0x10c07eb8c}
+[FEX] [JITPOOL_RIP #6]   callret[+0x40] = {pc=0x1171ae743, ret=0x10c07df90}
+[FEX] [JITPOOL_RIP #6]   callret[+0x50] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #6]   callret[+0x60] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #6]   callret[+0x70] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #7] GuestRIP=0x11d898940 (HOST PC LEAKED INTO STATE.RIP)  State.rip=0x11d89e780 callret_sp=0x118877f50 Frame=0x629000006140  pool=0x11c000000..0x12e000000
+[FEX] [JITPOOL_RIP #7]   callret[+0x0] = {pc=0x11d89e78d, ret=0x10c0951c0}
+[FEX] [JITPOOL_RIP #7]   callret[+0x10] = {pc=0x11d8fb982, ret=0x10c094a9c}
+[FEX] [JITPOOL_RIP #7]   callret[+0x20] = {pc=0x1171abcc8, ret=0x10c07f168}
+[FEX] [JITPOOL_RIP #7]   callret[+0x30] = {pc=0x1171b1014, ret=0x10c07eb8c}
+[FEX] [JITPOOL_RIP #7]   callret[+0x40] = {pc=0x1171ae743, ret=0x10c07df90}
+[FEX] [JITPOOL_RIP #7]   callret[+0x50] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #7]   callret[+0x60] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #7]   callret[+0x70] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #8] GuestRIP=0x11d89e2e0 (HOST PC LEAKED INTO STATE.RIP)  State.rip=0x1171cd2c0 callret_sp=0x118877f50 Frame=0x629000006140  pool=0x11c000000..0x12e000000
+[FEX] [JITPOOL_RIP #8]   callret[+0x0] = {pc=0x11d89e7ab, ret=0x10c09526c}
+[FEX] [JITPOOL_RIP #8]   callret[+0x10] = {pc=0x11d8fb982, ret=0x10c094a9c}
+[FEX] [JITPOOL_RIP #8]   callret[+0x20] = {pc=0x1171abcc8, ret=0x10c07f168}
+[FEX] [JITPOOL_RIP #8]   callret[+0x30] = {pc=0x1171b1014, ret=0x10c07eb8c}
+[FEX] [JITPOOL_RIP #8]   callret[+0x40] = {pc=0x1171ae743, ret=0x10c07df90}
+[FEX] [JITPOOL_RIP #8]   callret[+0x50] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #8]   callret[+0x60] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[FEX] [JITPOOL_RIP #8]   callret[+0x70] = {pc=0x1171ae649, ret=0x10c07dcd0}
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[FEX] Failed to mprotect last page of code buffer.
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] NtQueryVolumeInformationFile -> c0000008
+[WinCarry-NT] NtQueryVolumeInformationFile -> c0000008
+[WinCarry-NT] NtQueryVolumeInformationFile -> c0000008
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] NtQuerySystemTime -> 00000000
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] NtQueryVolumeInformationFile -> c0000008
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] NtQueryVolumeInformationFile -> c0000008
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] NtQueryVolumeInformationFile -> c0000008
+[WinCarry-NT] NtQuerySystemTime -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> c00000bb
+[WinCarry-NT] NtUserInitializeClientPfnArrays -> 00000000
+[WinCarry-NT] NtUserGetSystemDpiForProcess -> 00000060
+[WinCarry-NT] NtOpenKey -> c0000034
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtFsControlFile -> c00000bb
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtQuerySection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-ImageView] base=11eaf0000 size=64000 preferred=180000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtAreMappedFilesTheSame -> c00000d4
+[WinCarry-NT] NtAreMappedFilesTheSame -> c00000d4
+[WinCarry-NT] NtAreMappedFilesTheSame -> c00000d4
+[WinCarry-NT] NtAreMappedFilesTheSame -> c00000d4
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtQueryInformationProcess -> 00000000
+[WinCarry-NT] NtContinue -> 00000000
+[WinCarry-NT] NtUserRegisterClassExWOW -> 0000c000
+[WinCarry-NT] NtUserRegisterClassExWOW -> 0000c001
+[WinCarry-NT] NtUserGetClassInfoEx -> 0000c000
+[WinCarry-NT] NtUserCreateWindowEx -> 00000000
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-NT] NtUserShowWindow -> 00000000
+[WinCarry-NT] NtUserGetClassInfoEx -> 0000c001
+[WinCarry-NT] NtUserCreateWindowEx -> 00000000
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-NT] NtUserGetProcessDpiAwarenessContext -> 00006010
+[WinCarry-NT] NtUserCallHwndParam -> 00000001
+[WinCarry-NT] NtUserGetProcessDpiAwarenessContext -> 00006010
+[WinCarry-NT] NtUserCallHwndParam -> 00000001
+[WinCarry-NT] NtUserCallHwndParam -> 00000001
+[WinCarry-NT] NtUserCallHwndParam -> 00000001
+[WinCarry-NT] NtUserCallHwnd -> 40000001
+[WinCarry-NT] NtUserCallHwndParam -> 00000024
+[WinCarry-NT] NtUserSetFocus -> 00000000
+[WinCarry-NT] NtUserGetThreadState -> 00000000
+[WinCarry-NT] NtUserSetCapture -> 00000000
+[WinCarry-NT] NtUserGetThreadState -> 00000000
+[WinCarry-NT] NtUserShowWindow -> 00000001
+[WinCarry-NT] NtUserCallHwnd -> 00000000
+[WinCarry-NT] NtUserSetFocus -> 00000000
+[WinCarry-NT] NtUserGetThreadState -> 00000000
+[WinCarry-NT] NtUserShowWindow -> 00000000
+[WinCarry-NT] NtUserMessageCall -> 00000000
+[WinCarry-NT] NtUserGetProcessDpiAwarenessContext -> 00006010
+[WinCarry-NT] NtUserMessageCall -> 00000000
+[WinCarry-NT] NtUserPostMessage -> 00000001
+[WinCarry-NT] NtUserGetMessage -> ffffffff
+[WinCarry-NT] NtUserGetMessage -> ffffffff
+[WinCarry-NT] NtUserPeekMessage -> 00000000
+[WinCarry-Message] hwnd=40000002 msg=800a wp=2a
+[WinCarry-NT] NtUserPeekMessage -> 00000001
+[WinCarry-Message] hwnd=40000002 msg=800a wp=2a
+[WinCarry-NT] NtUserPeekMessage -> 00000001
+[WinCarry-NT] NtUserMessageCall -> 00000001
+[WinCarry-NT] NtUserGetProcessDpiAwarenessContext -> 00006010
+[WinCarry-NT] NtUserPeekMessage -> 00000000
+[WinCarry-NT] NtUserInvalidateRect -> 00000001
+[WinCarry-NT] NtUserInvalidateRect -> 00000001
+[WinCarry-Message] hwnd=40000001 msg=f wp=0
+[WinCarry-NT] NtUserGetMessage -> 00000001
+[WinCarry-NT] NtUserTranslateMessage -> 00000000
+[WinCarry-NT] NtUserDispatchMessage -> 00000000
+[WinCarry-NT] NtUserBeginPaint -> 30000002
+[WinCarry-NT] NtGdiCreateSolidBrush -> 32000003
+[WinCarry-NT] NtGdiSelectBrush -> 32fffffe
+[WinCarry-NT] NtGdiPatBlt -> 00000001
+[WinCarry-NT] NtGdiSelectBrush -> 32000003
+[WinCarry-NT] NtGdiDeleteObjectApp -> 00000001
+[WinCarry-NT] NtGdiCreateSolidBrush -> 32000004
+[WinCarry-NT] NtGdiSelectBrush -> 32fffffe
+[WinCarry-NT] NtGdiPatBlt -> 00000001
+[WinCarry-NT] NtGdiSelectBrush -> 32000004
+[WinCarry-NT] NtGdiDeleteObjectApp -> 00000001
+[WinCarry-NT] NtGdiBitBlt -> 00000001
+[WinCarry-NT] NtUserEndPaint -> 00000001
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-Message] hwnd=40000002 msg=f wp=0
+[WinCarry-NT] NtUserGetMessage -> 00000001
+[WinCarry-NT] NtUserTranslateMessage -> 00000000
+[WinCarry-NT] NtUserDispatchMessage -> 00000000
+[WinCarry-NT] NtUserBeginPaint -> 30000006
+[WinCarry-NT] NtGdiCreateSolidBrush -> 32000007
+[WinCarry-NT] NtGdiSelectBrush -> 32fffffe
+[WinCarry-NT] NtGdiPatBlt -> 00000001
+[WinCarry-NT] NtGdiSelectBrush -> 32000007
+[WinCarry-NT] NtGdiDeleteObjectApp -> 00000001
+[WinCarry-NT] NtUserEndPaint -> 00000001
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-Input] kind=2 target=40000002 focus=0 message=201
+[WinCarry-Message] hwnd=40000002 msg=201 wp=1
+[WinCarry-NT] NtUserGetMessage -> 00000001
+[WinCarry-NT] NtUserTranslateMessage -> 00000000
+[WinCarry-NT] NtUserMessageCall -> 00000001
+[WinCarry-NT] NtUserGetProcessDpiAwarenessContext -> 00006010
+[WinCarry-NT] NtUserSetFocus -> 00000000
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-NT] NtUserSetCapture -> 00000000
+[WinCarry-NT] NtUserGetThreadState -> 40000002
+[WinCarry-NT] NtUserGetThreadState -> 40000002
+[WinCarry-Input] kind=3 target=40000002 focus=40000002 message=202
+[WinCarry-Message] hwnd=40000002 msg=202 wp=0
+[WinCarry-NT] NtUserGetMessage -> 00000001
+[WinCarry-NT] NtUserTranslateMessage -> 00000000
+[WinCarry-NT] NtUserMessageCall -> 00000001
+[WinCarry-NT] NtUserGetProcessDpiAwarenessContext -> 00006010
+[WinCarry-NT] NtUserGetThreadState -> 40000002
+[WinCarry-NT] NtUserReleaseCapture -> 00000000
+[WinCarry-NT] NtUserGetThreadState -> 00000000
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-NT] NtUserInvalidateRect -> 00000001
+[WinCarry-Message] hwnd=40000002 msg=f wp=0
+[WinCarry-NT] NtUserGetMessage -> 00000001
+[WinCarry-NT] NtUserTranslateMessage -> 00000000
+[WinCarry-NT] NtUserDispatchMessage -> 00000000
+[WinCarry-NT] NtUserBeginPaint -> 30000006
+[WinCarry-NT] NtGdiCreateSolidBrush -> 32000008
+[WinCarry-NT] NtGdiSelectBrush -> 32fffffe
+[WinCarry-NT] NtGdiPatBlt -> 00000001
+[WinCarry-NT] NtGdiSelectBrush -> 32000008
+[WinCarry-NT] NtGdiDeleteObjectApp -> 00000001
+[WinCarry-NT] NtUserEndPaint -> 00000001
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-Input] kind=5 target=40000002 focus=40000002 message=100
+[WinCarry-Message] hwnd=40000002 msg=100 wp=25
+[WinCarry-NT] NtUserGetMessage -> 00000001
+[WinCarry-NT] NtUserTranslateMessage -> 00000000
+[WinCarry-NT] NtUserMessageCall -> 00000001
+[WinCarry-NT] NtUserGetProcessDpiAwarenessContext -> 00006010
+[WinCarry-NT] NtUserGetKeyState -> 00008000
+[WinCarry-Input] kind=6 target=40000002 focus=40000002 message=101
+[WinCarry-Message] hwnd=40000002 msg=101 wp=25
+[WinCarry-NT] NtUserGetMessage -> 00000001
+[WinCarry-NT] NtUserTranslateMessage -> 00000000
+[WinCarry-NT] NtUserMessageCall -> 00000001
+[WinCarry-NT] NtUserGetProcessDpiAwarenessContext -> 00006010
+[WinCarry-NT] NtUserGetKeyState -> 00000000
+[WinCarry-Input] kind=4 target=40000002 focus=40000002 message=102
+[WinCarry-Message] hwnd=40000002 msg=102 wp=41
+[WinCarry-NT] NtUserGetMessage -> 00000001
+[WinCarry-NT] NtUserTranslateMessage -> 00000000
+[WinCarry-NT] NtUserMessageCall -> 00000001
+[WinCarry-NT] NtUserGetProcessDpiAwarenessContext -> 00006010
+[WinCarry-NT] NtUserGetThreadState -> 40000002
+[WinCarry-NT] NtUserInvalidateRect -> 00000001
+[WinCarry-Message] hwnd=40000001 msg=f wp=0
+[WinCarry-NT] NtUserGetMessage -> 00000001
+[WinCarry-NT] NtUserTranslateMessage -> 00000000
+[WinCarry-NT] NtUserDispatchMessage -> 00000000
+[WinCarry-NT] NtUserBeginPaint -> 30000002
+[WinCarry-NT] NtGdiCreateSolidBrush -> 32000009
+[WinCarry-NT] NtGdiSelectBrush -> 32fffffe
+[WinCarry-NT] NtGdiPatBlt -> 00000001
+[WinCarry-NT] NtGdiSelectBrush -> 32000009
+[WinCarry-NT] NtGdiDeleteObjectApp -> 00000001
+[WinCarry-NT] NtGdiCreateSolidBrush -> 3200000a
+[WinCarry-NT] NtGdiSelectBrush -> 32fffffe
+[WinCarry-NT] NtGdiPatBlt -> 00000001
+[WinCarry-NT] NtGdiSelectBrush -> 3200000a
+[WinCarry-NT] NtGdiDeleteObjectApp -> 00000001
+[WinCarry-NT] NtGdiBitBlt -> 00000001
+[WinCarry-NT] NtUserEndPaint -> 00000001
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-Input] kind=4 target=40000002 focus=40000002 message=102
+[WinCarry-Message] hwnd=40000002 msg=102 wp=d
+[WinCarry-NT] NtUserGetMessage -> 00000001
+[WinCarry-NT] NtUserTranslateMessage -> 00000000
+[WinCarry-NT] NtUserMessageCall -> 00000001
+[WinCarry-NT] NtUserGetProcessDpiAwarenessContext -> 00006010
+[WinCarry-NT] NtUserGetThreadState -> 40000002
+[WinCarry-NT] NtUserDestroyWindow -> 00000000
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-NT] NtUserPostQuitMessage -> 00000000
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-NT] WinCarryWindowCallback -> 00000000
+[WinCarry-Message] hwnd=0 msg=12 wp=2a
+[WinCarry-NT] NtUserGetMessage -> 00000000
+[WinCarry-NT] NtUserCallHwnd -> 00000000
+[WinCarry-NT] NtUserCallHwnd -> 00000000
+[WinCarry-NT] NtUserUnregisterClass -> 00000001
+[WinCarry-NT] NtUserUnregisterClass -> 00000001
+[WinCarry-NT] NtTerminateProcess -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] WineUnixCall -> 00000000
+[WinCarry-NT] NtTerminateProcess -> 00000000
+[WinCarry-FEX] guest execution returned
+[WinCarry-FEX] guest RAX=0 RIP=110750000
+Wine graphics result: 42 (Windows child GUI, input and Metal GDI passed; Direct3D and Steam remain unavailable)
+Native live window frames: 4
+Interactive input=6 GPU=8 windows=2/2 frames=4

@@ -1,0 +1,1 @@
+AddressSanitizer + UndefinedBehaviorSanitizer: 1000 randomized overlapping/clipped/oriented copies, fill bounds, guard bytes, colors and snapshots passed.

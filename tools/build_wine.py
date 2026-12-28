@@ -99,18 +99,32 @@ def build_base(jobs):
     env["PATH"]=f"/opt/homebrew/opt/bison/bin:{TOOLCHAIN / 'bin'}:{env['PATH']}"
     output=BUILD/"Wine-PE-x64"
     names=("kernel32","kernelbase","apisetschema")
-    run(["make",f"-j{jobs}",*[f"dlls/{name}/x86_64-windows/{name}.dll" for name in names]],output,env)
+    run(["make",f"-j{jobs}",*[f"dlls/{name}/x86_64-windows/{name}.dll" for name in names],"dlls/kernel32/x86_64-windows/libkernel32.a"],output,env)
     stage=BUILD/"WineBaseDLLs";stage.mkdir(exist_ok=True)
     for name in names:
         shutil.copyfile(output/f"dlls/{name}/x86_64-windows/{name}.dll",stage/(name+".dll"))
     print("Base Wine DLLs compiled; Windows startup remains unverified:",stage,flush=True)
 
 
+def build_graphics(jobs):
+    build_base(jobs)
+    env=os.environ.copy()
+    env["PATH"]=f"/opt/homebrew/opt/bison/bin:{TOOLCHAIN / 'bin'}:{env['PATH']}"
+    output=BUILD/"Wine-PE-x64"
+    run(["make",f"-j{jobs}","dlls/win32u/x86_64-windows/win32u.dll",
+         "dlls/win32u/x86_64-windows/libwin32u.a"],output,env)
+    stage=BUILD/"WineGraphicsDLLs";stage.mkdir(exist_ok=True)
+    shutil.copyfile(output/"dlls/win32u/x86_64-windows/win32u.dll",stage/"win32u.dll")
+    print("Wine graphics DLL compiled; GUI and Steam remain unverified:",stage,flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["tools", "pe", "probe", "x64", "ios", "base"])
+    parser.add_argument("action", choices=["tools", "pe", "probe", "x64", "ios", "base", "graphics"])
     parser.add_argument("--jobs", type=int, default=6)
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
-    build_base(args.jobs) if args.action=="base" else build(args.action, args.jobs)
+    if args.action=="graphics": build_graphics(args.jobs)
+    elif args.action=="base": build_base(args.jobs)
+    else: build(args.action,args.jobs)

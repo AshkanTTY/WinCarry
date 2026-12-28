@@ -9,7 +9,9 @@ int wc_fex_smoke(void);
 typedef struct { uint64_t base, size; } WCGuestRange;
 typedef uint32_t (*WCGuestService)(void *opaque, uint64_t number, const uint64_t registers[16]);
 typedef int (*WCGuestAccess)(void *opaque,uint64_t address,uint64_t size,int writing);
-typedef struct { uint64_t entry, stack, teb, arguments[4]; uint32_t expected; uint64_t escapeStack; WCGuestAccess access; } WCGuestEntry;
+typedef int (*WCGuestExecutable)(void *opaque,uint64_t address,WCGuestRange *range,int *writable);
+typedef int (*WCGuestCodeChange)(void *opaque,WCGuestRange *range);
+typedef struct { uint64_t entry, stack, teb, arguments[4]; uint32_t expected; uint64_t escapeStack; WCGuestAccess access; WCGuestExecutable executable; WCGuestCodeChange codeChange; } WCGuestEntry;
 // Restricted frontend for mapped x64 diagnostics. Guest pages remain non-native-executable.
 int wc_fex_execute_x64(uint64_t entry, uint64_t stack, const WCGuestRange *ranges, size_t count);
 int wc_fex_execute_services(uint64_t entry, uint64_t stack, const WCGuestRange *ranges, size_t count, WCGuestService service, void *opaque);

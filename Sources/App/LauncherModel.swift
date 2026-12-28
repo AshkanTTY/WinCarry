@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import WinCarryCore
 import WinCarryNative
+import UIKit
 
 @MainActor @Observable
 final class LauncherModel {
@@ -14,6 +15,14 @@ final class LauncherModel {
     let jit = JITCoordinator()
     var fexProbeStatus = "Not run on device"
     var probingFEX = false
+    var probingVulkan = false
+    var vulkanVerified = false
+    var vulkanStatus = "Not run on device"
+    var vulkanReportJSON = "{}"
+    var vulkanPreview: UIImage?
+    var probingDirect3D = false
+    var direct3DStartupReachedDriver = false
+    var direct3DStatus = "Not run on device"
     var wineProbeStatus = "Not run on device"
     var probingWine = false
     var probingWineProcess = false
@@ -22,7 +31,34 @@ final class LauncherModel {
     var probingStartup = false
     var startupVerified = false
     var startupProbeStatus = "Not run on device"
-    var nativeDiagnosticBusy: Bool { probingStartup || probingWineProcess || probingWine || probingFEX }
+    var probingConsole = false
+    var consoleVerified = false
+    var consoleProbeStatus = "Not run on device"
+    var probingGraphics = false
+    var softwareBitmapVerified = false
+    var graphicsProbeStatus = "Not run on device"
+    var graphicsPreview: UIImage?
+    var probingWindow = false
+    var windowVerified = false
+    var windowLiveFrames = 0
+    var windowProbeStatus = "Not run on device"
+    var windowPreview: UIImage?
+    var probingInteractive = false
+    var interactiveVerified = false
+    var interactiveSheetVisible = false
+    var interactiveKeyboard = false
+    var interactiveStatus = "Not run on device"
+    var interactivePixels: Data?
+    var interactiveWidth = 320
+    var interactiveHeight = 180
+    var interactiveInput: NativeInputSession?
+    var interactiveMetalFrames = 0
+    var interactiveGPUCommands = 0
+    var interactiveInputMessages = 0
+    var interactiveLiveFrames = 0
+    var interactivePresentationError: String?
+    var interactiveRunID = UUID()
+    var nativeDiagnosticBusy: Bool { probingDirect3D || probingVulkan || probingInteractive || probingWindow || probingGraphics || probingConsole || probingStartup || probingWineProcess || probingWine || probingFEX }
     var fexLinked: Bool { wc_fex_is_linked() != 0 }
     private let store: LibraryStore
     let root: URL
@@ -250,6 +286,262 @@ final class LauncherModel {
         }
     }
 
+    func runConsoleProbe() {
+        guard !nativeDiagnosticBusy else { return }
+        probingConsole = true; consoleVerified = false
+        Task {
+            defer { probingConsole = false; saveDiagnostics() }
+            do {
+                guard fexLinked else { throw LaunchBlocker.runtimeMissing }
+                if !jit.verified {
+                    guard snapshot.preferences.automaticallyRequestJIT else { throw LaunchBlocker.jitRequired }
+                    try await jit.enable()
+                }
+                guard let executable = Bundle.main.url(forResource: "wine-console", withExtension: "exe", subdirectory: "WineNormalDiagnostic"),
+                      let nls = Bundle.main.url(forResource: "l_intl", withExtension: "nls", subdirectory: "WineServerAssets")
+                else { throw CocoaError(.fileNoSuchFile) }
+                let storage = URL.applicationSupportDirectory.appending(path: "WinCarry/WineServer", directoryHint: .isDirectory)
+                try FileManager.default.createDirectory(at: storage, withIntermediateDirectories: true)
+                let paths = [executable.deletingLastPathComponent().path, nls.deletingLastPathComponent().path, storage.path]
+                consoleProbeStatus = "Running Wine loader and Win32 console…"; saveDiagnostics()
+                let result = await Task.detached(priority: .userInitiated) {
+                    var message = [CChar](repeating: 0, count: 512)
+                    let code = wc_wine_startup_probe(paths[0], "wine-console.exe", paths[1], paths[2], 1, &message, 512)
+                    let text = String(decoding: message.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+                    return (code, text)
+                }.value
+                consoleVerified = result.0 == 42
+                consoleProbeStatus = consoleVerified ? result.1 : "Console test held: \(result.1)"
+            } catch { consoleProbeStatus = error.localizedDescription; alert = error.localizedDescription }
+        }
+    }
+
+    func runDirect3DProbe() {
+        guard !nativeDiagnosticBusy else { return }
+        probingDirect3D = true; direct3DStartupReachedDriver = false
+        Task {
+            defer { probingDirect3D = false; saveDiagnostics() }
+            do {
+                guard fexLinked else { throw LaunchBlocker.runtimeMissing }
+                if !jit.verified {
+                    guard snapshot.preferences.automaticallyRequestJIT else { throw LaunchBlocker.jitRequired }
+                    try await jit.enable()
+                }
+                guard let executable = Bundle.main.url(forResource: "wine-direct3d", withExtension: "exe", subdirectory: "DXVKDiagnostic"),
+                      let nls = Bundle.main.url(forResource: "l_intl", withExtension: "nls", subdirectory: "WineServerAssets")
+                else { throw CocoaError(.fileNoSuchFile) }
+                let storage = URL.applicationSupportDirectory.appending(path: "WinCarry/WineServer", directoryHint: .isDirectory)
+                try FileManager.default.createDirectory(at: storage, withIntermediateDirectories: true)
+                let paths = [executable.deletingLastPathComponent().path, nls.deletingLastPathComponent().path, storage.path]
+                direct3DStatus = "Checking DXVK startup…"; saveDiagnostics()
+                let result = await Task.detached(priority: .userInitiated) {
+                    var message = [CChar](repeating: 0, count: 512)
+                    let code = wc_wine_startup_probe(paths[0], "wine-direct3d.exe", paths[1], paths[2], 1, &message, 512)
+                    let text = String(decoding: message.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+                    return (code, text)
+                }.value
+                direct3DStartupReachedDriver = result.0 == -1 && result.1 == "Wine startup stopped at unsupported service: Wine Vulkan Unix driver unavailable"
+                direct3DStatus = direct3DStartupReachedDriver
+                    ? "DXVK startup reached the Windows Vulkan driver; driver bridge is unavailable"
+                    : "Direct3D check held: \(result.1)"
+            } catch { direct3DStatus = error.localizedDescription; alert = error.localizedDescription }
+        }
+    }
+
+    func runGraphicsProbe() {
+        guard !nativeDiagnosticBusy else { return }
+        probingGraphics = true; softwareBitmapVerified = false; graphicsPreview = nil
+        Task {
+            defer { probingGraphics = false; saveDiagnostics() }
+            do {
+                guard fexLinked else { throw LaunchBlocker.runtimeMissing }
+                if !jit.verified {
+                    guard snapshot.preferences.automaticallyRequestJIT else { throw LaunchBlocker.jitRequired }
+                    try await jit.enable()
+                }
+                guard let executable = Bundle.main.url(forResource: "wine-graphics", withExtension: "exe", subdirectory: "WineGraphicsDiagnostic"),
+                      let nls = Bundle.main.url(forResource: "l_intl", withExtension: "nls", subdirectory: "WineServerAssets")
+                else { throw CocoaError(.fileNoSuchFile) }
+                let storage = URL.applicationSupportDirectory.appending(path: "WinCarry/WineServer", directoryHint: .isDirectory)
+                try FileManager.default.createDirectory(at: storage, withIntermediateDirectories: true)
+                let paths = [executable.deletingLastPathComponent().path, nls.deletingLastPathComponent().path, storage.path]
+                graphicsProbeStatus = "Running Wine software bitmap test…"; saveDiagnostics()
+                let result = await Task.detached(priority: .userInitiated) {
+                    var message = [CChar](repeating: 0, count: 512)
+                    var pixels = [UInt8](repeating: 0, count: 4 * 1024 * 1024)
+                    var width: UInt32 = 0, height: UInt32 = 0
+                    let code = wc_wine_graphics_probe(paths[0], "wine-graphics.exe", paths[1], paths[2], &pixels, pixels.count, &width, &height, &message, 512)
+                    let text = String(decoding: message.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+                    let count = UInt64(width) * UInt64(height) * 4
+                    let data = code == 42 && count <= pixels.count ? Data(pixels.prefix(Int(count))) : Data()
+                    return (code, text, data, Int(width), Int(height))
+                }.value
+                guard result.0 == 42 else { graphicsProbeStatus = "Bitmap test held: \(result.1)"; return }
+                guard result.3 > 0, result.4 > 0,
+                      let provider = CGDataProvider(data: result.2 as CFData),
+                      let image = CGImage(width: result.3, height: result.4, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: result.3 * 4,
+                          space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedFirst.rawValue).union(.byteOrder32Little),
+                          provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
+                else { throw CocoaError(.coderInvalidValue) }
+                let preview = UIImage(cgImage: image)
+                graphicsPreview = preview; softwareBitmapVerified = true; graphicsProbeStatus = result.1
+                if let png = preview.pngData() { try png.write(to: root.appendingPathComponent("last-verified-Wine-bitmap.png"), options: .atomic) }
+            } catch { graphicsProbeStatus = error.localizedDescription; alert = error.localizedDescription }
+        }
+    }
+
+    private func windowImage(_ data: Data, width: Int, height: Int) -> UIImage? {
+        guard width > 0, height > 0, width <= 1024, height <= 1024, data.count == width * height * 4,
+              let provider = CGDataProvider(data: data as CFData),
+              let image = CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4,
+                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedFirst.rawValue).union(.byteOrder32Little),
+                provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent) else { return nil }
+        return UIImage(cgImage: image)
+    }
+
+    func runWindowProbe() {
+        guard !nativeDiagnosticBusy else { return }
+        probingWindow = true; windowVerified = false; windowLiveFrames = 0; windowPreview = nil
+        Task {
+            defer { probingWindow = false; saveDiagnostics() }
+            do {
+                guard fexLinked else { throw LaunchBlocker.runtimeMissing }
+                if !jit.verified {
+                    guard snapshot.preferences.automaticallyRequestJIT else { throw LaunchBlocker.jitRequired }
+                    try await jit.enable()
+                }
+                guard let executable = Bundle.main.url(forResource: "wine-window", withExtension: "exe", subdirectory: "WineWindowDiagnostic"),
+                      let nls = Bundle.main.url(forResource: "l_intl", withExtension: "nls", subdirectory: "WineServerAssets") else { throw CocoaError(.fileNoSuchFile) }
+                let storage = URL.applicationSupportDirectory.appending(path: "WinCarry/WineServer", directoryHint: .isDirectory)
+                try FileManager.default.createDirectory(at: storage, withIntermediateDirectories: true)
+                let paths = [executable.deletingLastPathComponent().path, nls.deletingLastPathComponent().path, storage.path]
+                let mailbox = WindowFrameMailbox()
+                windowProbeStatus = "Running Wine window and message test…"; saveDiagnostics()
+                let delivery = Task { @MainActor in
+                    while !Task.isCancelled {
+                        if let frame = mailbox.take(), let image = windowImage(frame.0, width: frame.1, height: frame.2) {
+                            windowPreview = image
+                            if frame.3 { windowLiveFrames += 1 }
+                        }
+                        try? await Task.sleep(for: .milliseconds(16))
+                    }
+                }
+                let result = await Task.detached(priority: .userInitiated) {
+                    let context = Unmanaged.passRetained(mailbox)
+                    defer { mailbox.complete(); context.release() }
+                    var message = [CChar](repeating: 0, count: 512)
+                    var pixels = [UInt8](repeating: 0, count: 4 * 1024 * 1024)
+                    var width: UInt32 = 0, height: UInt32 = 0
+                    let code = wc_wine_window_probe(paths[0], "wine-window.exe", paths[1], paths[2], receiveWindowFrame, context.toOpaque(), &pixels, pixels.count, &width, &height, &message, 512)
+                    let text = String(decoding: message.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+                    let count = UInt64(width) * UInt64(height) * 4
+                    return (code, text, code == 42 && count <= pixels.count ? Data(pixels.prefix(Int(count))) : Data(), Int(width), Int(height))
+                }.value
+                delivery.cancel()
+                guard result.0 == 42 else { windowPreview = nil; windowProbeStatus = "Window test held: \(result.1)"; return }
+                guard windowLiveFrames > 0, let image = windowImage(result.2, width: result.3, height: result.4) else {
+                    windowProbeStatus = "Window test held: native live frame delivery was not observed"; windowPreview = nil; return
+                }
+                windowPreview = image; windowVerified = true; windowProbeStatus = result.1
+                if let png = image.pngData() { try png.write(to: root.appendingPathComponent("last-verified-Wine-window.png"), options: .atomic) }
+            } catch { windowPreview = nil; windowProbeStatus = error.localizedDescription; alert = error.localizedDescription }
+        }
+    }
+
+    func cancelInteractiveProbe() { if probingInteractive { interactiveInput?.cancel() } }
+    func interactiveFramePresented(_ runID: UUID) {
+        guard runID == interactiveRunID else { return }
+        interactiveMetalFrames += 1
+        if interactiveVerified { saveDiagnostics() }
+    }
+    func interactiveDisplayFailed(_ reason: String, runID: UUID) {
+        guard runID == interactiveRunID else { return }
+        interactivePresentationError = reason; interactiveInput?.cancel()
+        if interactiveVerified {
+            interactiveVerified = false; interactiveStatus = "Interactive test held: \(reason)"; saveDiagnostics()
+        }
+    }
+    func runInteractiveProbe() {
+        guard !nativeDiagnosticBusy else { return }
+        probingInteractive = true; interactiveVerified = false; interactivePixels = nil
+        interactiveRunID = UUID()
+        interactiveMetalFrames = 0; interactiveGPUCommands = 0; interactiveInputMessages = 0; interactiveLiveFrames = 0
+        interactivePresentationError = nil; interactiveKeyboard = false
+        Task {
+            defer { interactiveInput?.cancel(); interactiveInput = nil; interactiveKeyboard = false; probingInteractive = false; saveDiagnostics() }
+            do {
+                guard fexLinked else { throw LaunchBlocker.runtimeMissing }
+                if !jit.verified {
+                    guard snapshot.preferences.automaticallyRequestJIT else { throw LaunchBlocker.jitRequired }
+                    try await jit.enable()
+                }
+                guard let executable = Bundle.main.url(forResource: "wine-interactive", withExtension: "exe", subdirectory: "WineWindowDiagnostic"),
+                      let nls = Bundle.main.url(forResource: "l_intl", withExtension: "nls", subdirectory: "WineServerAssets"),
+                      let input = NativeInputSession() else { throw CocoaError(.fileNoSuchFile) }
+                let storage = URL.applicationSupportDirectory.appending(path: "WinCarry/WineServer", directoryHint: .isDirectory)
+                try FileManager.default.createDirectory(at: storage, withIntermediateDirectories: true)
+                let paths = [executable.deletingLastPathComponent().path, nls.deletingLastPathComponent().path, storage.path]
+                interactiveInput = input; interactiveSheetVisible = true
+                interactiveStatus = "Running Windows child GUI, input and Metal test…"; saveDiagnostics()
+                let mailbox = WindowFrameMailbox()
+                let delivery = Task { @MainActor in
+                    while !Task.isCancelled {
+                        if let frame = mailbox.take() {
+                            interactivePixels = frame.0; interactiveWidth = frame.1; interactiveHeight = frame.2
+                            if frame.3 { interactiveLiveFrames += 1 }
+                        }
+                        try? await Task.sleep(for: .milliseconds(16))
+                    }
+                }
+                let result = await Task.detached(priority: .userInitiated) {
+                    let context = Unmanaged.passRetained(mailbox)
+                    defer { mailbox.complete(); context.release() }
+                    var message = [CChar](repeating: 0, count: 512), pixels = [UInt8](repeating: 0, count: 4 * 1024 * 1024)
+                    var width: UInt32 = 0, height: UInt32 = 0, stats = WCInteractiveStats()
+                    let code = wc_wine_interactive_probe(paths[0], "wine-interactive.exe", paths[1], paths[2], input.handle, receiveWindowFrame, context.toOpaque(), &stats, &pixels, pixels.count, &width, &height, &message, 512)
+                    let text = String(decoding: message.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+                    let count = UInt64(width) * UInt64(height) * 4
+                    return (code, text, code == 42 && count <= pixels.count ? Data(pixels.prefix(Int(count))) : Data(), Int(width), Int(height), Int(stats.gpu_commands), Int(stats.input_messages))
+                }.value
+                delivery.cancel()
+                guard result.0 == 42 else { interactivePixels = nil; interactiveStatus = "Interactive test held: \(interactivePresentationError ?? result.1)"; return }
+                guard interactiveMetalFrames > 0, interactiveLiveFrames > 0, interactivePresentationError == nil,
+                      let image = windowImage(result.2, width: result.3, height: result.4) else {
+                    interactiveStatus = "Interactive test held: Metal presentation was not verified"; return
+                }
+                interactivePixels = result.2; interactiveWidth = result.3; interactiveHeight = result.4
+                interactiveGPUCommands = result.5; interactiveInputMessages = result.6
+                interactiveVerified = true; interactiveStatus = result.1
+                if let png = image.pngData() { try png.write(to: root.appendingPathComponent("last-verified-interactive-Metal.png"), options: .atomic) }
+            } catch { interactiveStatus = error.localizedDescription; alert = error.localizedDescription }
+        }
+    }
+
+    func runVulkanProbe() {
+        guard !nativeDiagnosticBusy else { return }
+        probingVulkan = true; vulkanVerified = false; vulkanPreview = nil
+        vulkanStatus = "Testing native Vulkan GPU clear/readback…"
+        Task {
+            defer { probingVulkan = false; saveDiagnostics() }
+            let result = await Task.detached(priority: .userInitiated) {
+                var pixels = [UInt8](repeating: 0, count: 64 * 64 * 4)
+                var report = [CChar](repeating: 0, count: 8192)
+                var message = [CChar](repeating: 0, count: 512)
+                let code = wc_vulkan_probe(&pixels, 64 * 64 * 4, &report, 8192, &message, 512)
+                let text = String(decoding: message.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+                let json = String(decoding: report.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+                return (code, text, json, Data(pixels))
+            }.value
+            vulkanReportJSON = result.2
+            vulkanVerified = result.0 == 42
+            vulkanStatus = vulkanVerified ? result.1 : "Vulkan test held: \(result.1)"
+            if vulkanVerified, let image = windowImage(result.3, width: 64, height: 64) {
+                vulkanPreview = image
+                if let png = image.pngData() { try? png.write(to: root.appendingPathComponent("last-verified-Vulkan.png"), options: .atomic) }
+            }
+        }
+    }
+
     func saveDiagnostics() {
         let record: [String: Any] = [
             "date": ISO8601DateFormatter().string(from: Date()),
@@ -266,10 +558,41 @@ final class LauncherModel {
             "wineProcessProbe": wineProcessStatus,
             "wineServerAndX64Verified": wineServerAndX64Verified,
             "peStartupVerified": startupVerified,
-            "startupServiceTestRevision": 2,
-            "testedSystemInformationClasses": startupVerified ? [0,114,1000] : [],
+            "startupServiceTestRevision": 4,
+            "testedSystemInformationClasses": startupVerified ? [0,93,102,114,1000] : [],
             "testedTokenInformationClasses": startupVerified ? [1] : [],
             "peStartupProbe": startupProbeStatus,
+            "normalWineConsoleVerified": consoleVerified,
+            "normalWineConsoleServiceRevision": 3,
+            "finiteObjectWaitsVerified": consoleVerified,
+            "apiSetNamespaceVerified": consoleVerified,
+            "currentProcessThreadHandlesVerified": consoleVerified,
+            "guestThreadsAvailable": false,
+            "guestChildProcessesAvailable": false,
+            "vulkanGPUVerified": vulkanVerified,
+            "vulkanProbe": vulkanStatus,
+            "vulkanBackend": (try? JSONSerialization.jsonObject(with: Data(vulkanReportJSON.utf8))) ?? [:],
+            "normalWineConsoleProbe": consoleProbeStatus,
+            "softwareBitmapVerified": softwareBitmapVerified,
+            "softwareBitmapProbe": graphicsProbeStatus,
+            "windowDiagnosticVerified": windowVerified,
+            "windowDiagnosticRevision": 1,
+            "windowProbe": windowProbeStatus,
+            "windowLiveFrames": windowLiveFrames,
+            "interactiveGUIVerified": interactiveVerified,
+            "interactiveGUIRevision": 1,
+            "interactiveRunID": interactiveRunID.uuidString,
+            "interactivePresentationError": interactivePresentationError ?? "",
+            "interactiveGUIProbe": interactiveStatus,
+            "interactiveInputMessages": interactiveInputMessages,
+            "metalGDIRasterCommands": interactiveGPUCommands,
+            "metalPresentedFrames": interactiveMetalFrames,
+            "interactiveLiveFrames": interactiveLiveFrames,
+            "direct3DAvailable": false,
+            "direct3DStartupReachedDriver": direct3DStartupReachedDriver,
+            "direct3DStartupProbe": direct3DStatus,
+            "direct3DStartupProbeRevision": 1,
+            "windowsGUIAvailable": false,
             "normalWineInitializationAvailable": false,
             "windowsRuntimeAvailable": runtimeAvailable
         ]
@@ -283,6 +606,12 @@ final class LauncherModel {
             if wineServerAndX64Verified {
                 try? data.write(to: root.appendingPathComponent("last-verified-Wine-process.json"), options: .atomic)
             }
+            if consoleVerified { try? data.write(to: root.appendingPathComponent("last-verified-Wine-console.json"), options: .atomic) }
+            if vulkanVerified { try? data.write(to: root.appendingPathComponent("last-verified-Vulkan.json"), options: .atomic) }
+            if direct3DStartupReachedDriver { try? data.write(to: root.appendingPathComponent("last-observed-Direct3D-startup.json"), options: .atomic) }
+            if softwareBitmapVerified { try? data.write(to: root.appendingPathComponent("last-verified-Wine-bitmap.json"), options: .atomic) }
+            if windowVerified { try? data.write(to: root.appendingPathComponent("last-verified-Wine-window.json"), options: .atomic) }
+            if interactiveVerified { try? data.write(to: root.appendingPathComponent("last-verified-interactive-Metal.json"), options: .atomic) }
             if startupVerified { try? data.write(to: root.appendingPathComponent("last-verified-PE-startup.json"), options: .atomic) }
         }
     }

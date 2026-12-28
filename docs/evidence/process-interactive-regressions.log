@@ -1,0 +1,8 @@
+interactive passed (exit 0)
+keys passed (exit 0)
+wrong-exit passed (exit 5)
+cancel passed (exit 5)
+bad-key passed (exit 5)
+window-only passed (exit 5)
+no-GPU passed (exit 5)
+Child geometry, focus/capture, Get/PeekMessage errors, input, 64-bit SendMessage, GPU fill/copy and failure publication checks passed

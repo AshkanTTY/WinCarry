@@ -97,6 +97,52 @@ bool PEImage::mapped(uint64_t rva, uint64_t count) const {
         if (rva >= section.rva && inside(rva - section.rva, count, section.size)) return true;
     return false;
 }
+
+std::vector<uint8_t> PEImage::apiSetSchema() const {
+    if(prepared_)invalid("API-set extraction requires an unmodified image");
+    uint64_t nt=u32(0x3c),table=nt+24+u16(nt+20);
+    uint32_t found=0,extent=0;
+    for(unsigned i=0;i<u16(nt+6);++i) {
+        uint64_t row=table+i*40;
+        if(std::memcmp(bytes_.data()+row,".apiset",8))continue;
+        if(found)invalid("Duplicate API-set section");
+        found=u32(row+12);extent=u32(row+8);
+        uint32_t flags=u32(row+36);
+        if(!(flags&0x40000000)||(flags&0xa0000000))invalid("API-set section must be read-only data");
+    }
+    if(!found||extent<28||extent>2*1024*1024||!mapped(found,extent))invalid("Invalid API-set section");
+    uint32_t size=u32(found+4),count=u32(found+12),entries=u32(found+16),hashes=u32(found+20);
+    if(u32(found)!=6||size<28||size>extent||!count||count>4096||!u32(found+24))invalid("Invalid API-set header");
+    auto range=[&](uint32_t offset,uint64_t bytes){if(offset<28||offset>size||bytes>size-offset)invalid("Invalid API-set range");};
+    if(entries%4||hashes%4)invalid("Unaligned API-set tables");
+    range(entries,uint64_t(count)*24);range(hashes,uint64_t(count)*8);
+    auto string=[&](uint32_t offset,uint32_t length,bool empty) {
+        if(!length){if(!empty||offset>size)invalid("Invalid empty API-set string");return;}
+        if(offset%2||length%2||length>1024)invalid("Invalid API-set string length");
+        range(offset,length);
+        for(unsigned i=0;i<length;i+=2){uint16_t c=u16(uint64_t(found)+offset+i);
+            if(!((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='-'||c=='_'||c=='.'))invalid("Invalid API-set name");}
+    };
+    uint32_t previousHash=0;
+    std::vector<bool> indices(count);
+    for(unsigned i=0;i<count;++i) {
+        uint64_t hash=uint64_t(found)+hashes+i*8;
+        uint32_t value=u32(hash),index=u32(hash+4);
+        if((i&&value<previousHash)||index>=count||indices[index])invalid("Invalid API-set hash table");
+        indices[index]=true;previousHash=value;
+        uint64_t entry=uint64_t(found)+entries+i*24;
+        uint32_t length=u32(entry+8),hashed=u32(entry+12),values=u32(entry+16),valueCount=u32(entry+20);
+        string(u32(entry+4),length,false);
+        if(!hashed||hashed%2||hashed>length||valueCount>32)invalid("Invalid API-set entry");
+        if(valueCount){if(values%4)invalid("Unaligned API-set values");range(values,uint64_t(valueCount)*20);}
+        for(unsigned j=0;j<valueCount;++j) {
+            uint64_t valueEntry=uint64_t(found)+values+j*20;
+            string(u32(valueEntry+4),u32(valueEntry+8),true);
+            string(u32(valueEntry+12),u32(valueEntry+16),true);
+        }
+    }
+    return {bytes_.begin()+found,bytes_.begin()+found+size};
+}
 bool PEImage::executable(uint32_t rva) const {
     for (const auto &section : sections_)
         if ((section.flags & 0x20000000) && rva >= section.rva && rva - section.rva < section.size) return true;
@@ -203,6 +249,15 @@ uint32_t PEImage::exportedWritableData(const std::string &name,size_t bytes) con
     for(const auto &section:sections_)
         if((section.flags&0x80000000u)&&rva>=section.rva&&uint64_t(rva)+bytes<=uint64_t(section.rva)+section.size)return rva;
     invalid("PE data export is not writable data");
+}
+uint32_t PEImage::uniqueWritablePointer(uint64_t value) const {
+    uint32_t result=0;unsigned matches=0;
+    for(const auto &section:sections_) {
+        if(!(section.flags&0x80000000u)||(section.flags&0x20000000u))continue;
+        for(uint64_t at=(uint64_t(section.rva)+7)&~7ull;at+8<=uint64_t(section.rva)+section.size;at+=8)
+            if(u64(at)==value){result=uint32_t(at);if(++matches>1)invalid("Ambiguous PE writable pointer");}
+    }
+    if(matches!=1)invalid("Missing PE writable pointer");return result;
 }
 
 std::vector<PEImage::Export> PEImage::exports() const {

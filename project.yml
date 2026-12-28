@@ -31,7 +31,27 @@ targets:
       - path: build/WineStartupDiagnostic
         type: folder
         buildPhase: resources
+      - path: build/WineNormalDiagnostic
+        type: folder
+        buildPhase: resources
+      - path: build/WineGraphicsDiagnostic
+        type: folder
+        buildPhase: resources
+      - path: build/WineWindowDiagnostic
+        type: folder
+        buildPhase: resources
+      - path: build/DXVKRuntime
+        type: folder
+        buildPhase: resources
+      - path: build/DXVKDiagnostic
+        type: folder
+        buildPhase: resources
     dependencies:
+      - sdk: Metal.framework
+      - sdk: MetalKit.framework
+      - sdk: QuartzCore.framework
+      - sdk: IOSurface.framework
+      - sdk: CoreGraphics.framework
       - package: WinCarryCore
     settings:
       base:
@@ -52,10 +72,12 @@ targets:
           - $(SRCROOT)/Dependencies/FEX/External/fmt/include
           - $(SRCROOT)/Dependencies/FEX/External/unordered_dense/include
           - $(SRCROOT)/build/FEX-iOS/include
+          - $(SRCROOT)/build/Graphics/ios/MoltenVK/MoltenVK/include
         "OTHER_CPLUSPLUSFLAGS[sdk=iphoneos*]": $(inherited) -DARCHITECTURE_arm64=1
         "IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]": "18.0"
         "OTHER_LDFLAGS[sdk=iphoneos*]":
           - $(inherited)
+          - $(SRCROOT)/build/Graphics/ios/MoltenVK/MoltenVK/static/MoltenVK.xcframework/ios-arm64/libMoltenVK.a
           - $(SRCROOT)/build/WineServer-ios/libWinCarryWineServer.a
           - $(SRCROOT)/build/FEX-iOS/FEXCore/Source/libFEXCore.a
           - $(SRCROOT)/build/FEX-iOS/FEXCore/Source/libFEXCore_Base.a

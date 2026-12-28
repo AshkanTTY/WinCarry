@@ -13,12 +13,19 @@
 #include <cstdint>
 #include <cstdlib>
 #include <mach/mach.h>
+#include <vector>
 
 namespace {
 constexpr size_t poolSize = 64 * 1024 * 1024;
 unsigned char *rx = nullptr, *rw = nullptr;
 size_t cursor = 16384;
 bool verified = false;
+struct WindowFrames {unsigned count=0;bool valid=true;};
+void windowFrame(const uint8_t *pixels,uint32_t width,uint32_t height,void *context) {
+    auto &frames=*static_cast<WindowFrames *>(context);++frames.count;
+    if(!pixels||width!=320||height!=180){frames.valid=false;return;}
+    uint32_t first=0;std::memcpy(&first,pixels,4);if(first!=0xff102030)frames.valid=false;
+}
 }
 
 extern "C" int wc_jit_pool_ready(void) { return verified; }
@@ -62,6 +69,34 @@ int main(int argc, char **argv) {
     if (argc == 2 && !std::strcmp(argv[1], "--exception-check")) {
         result = wc_fex_test_exception_cleanup();
         std::printf("FEX exception cleanup and subsequent execution: %d\n", result);
+    } else if (argc == 8 && (!std::strcmp(argv[6],"graphics")||!std::strcmp(argv[6],"window")||!std::strcmp(argv[6],"interactive")||!std::strcmp(argv[6],"interactive-cancel")||!std::strcmp(argv[6],"interactive-bad-key"))) {
+        char message[512] {};uint32_t width=0,height=0;
+        std::vector<uint8_t> pixels(4*1024*1024);
+        bool interactive=!std::strncmp(argv[6],"interactive",11),window=interactive||!std::strcmp(argv[6],"window");WindowFrames frames;
+        WCInputChannel *input=interactive?wc_input_create():nullptr;WCInteractiveStats stats{};
+        if(interactive) {
+            if(!input)return 9;
+            if(!std::strcmp(argv[6],"interactive-cancel"))wc_input_cancel(input);
+            else for(auto event:{WCInputEvent{2,0,96,88},WCInputEvent{3,0,96,88},WCInputEvent{5,37,0,0},WCInputEvent{6,37,0,0},WCInputEvent{4,!std::strcmp(argv[6],"interactive-bad-key")?66u:65u,0,0},WCInputEvent{4,13,0,0}})
+                if(!wc_input_send(input,event))return 9;
+        }
+        result=interactive?wc_wine_interactive_probe(argv[1],argv[2],argv[3],argv[4],input,windowFrame,&frames,&stats,pixels.data(),pixels.size(),&width,&height,message,sizeof(message))
+            :window?wc_wine_window_probe(argv[1],argv[2],argv[3],argv[4],windowFrame,&frames,pixels.data(),pixels.size(),&width,&height,message,sizeof(message))
+            :wc_wine_graphics_probe(argv[1],argv[2],argv[3],argv[4],pixels.data(),pixels.size(),&width,&height,message,sizeof(message));
+        if(input)wc_input_release(input);
+        if(window&&result==42&&(!frames.count||!frames.valid)){std::fprintf(stderr,"Native window frame callback failed\n");return 8;}
+        if(result==42) {
+            FILE *image=std::fopen(argv[7],"wb");if(!image)return 6;
+            std::fprintf(image,"P6\n%u %u\n255\n",width,height);
+            for(uint64_t i=0;i<uint64_t(width)*height;++i) {
+                uint8_t rgb[]={pixels[i*4+2],pixels[i*4+1],pixels[i*4]};
+                if(std::fwrite(rgb,1,3,image)!=3){std::fclose(image);return 6;}
+            }
+            if(std::fclose(image))return 6;
+        } else if(width||height)return 7;
+        std::printf("Wine graphics result: %d (%s)\n",result,message);
+        if(window)std::printf("Native live window frames: %u\n",frames.count);
+        if(interactive)std::printf("Interactive input=%u GPU=%u windows=%u/%u frames=%u\n",stats.input_messages,stats.gpu_commands,stats.windows_created,stats.windows_destroyed,stats.presented_frames);
     } else if (argc == 7) {
         char message[512] {};
         result=wc_wine_startup_probe(argv[1],argv[2],argv[3],argv[4],std::atoi(argv[5]),message,sizeof(message));

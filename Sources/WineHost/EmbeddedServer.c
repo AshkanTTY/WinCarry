@@ -21,6 +21,7 @@
 #include "ntstatus.h"
 #include "winternl.h"
 #include "file.h"
+#include "handle.h"
 #include "process.h"
 #include "request.h"
 #include "unicode.h"
@@ -106,8 +107,11 @@ static int allowed(enum request request)
 {
     switch (request)
     {
+        case REQ_get_object_info: return 1;
+        case REQ_create_mutex: case REQ_release_mutex: case REQ_query_mutex:
+        case REQ_create_semaphore: case REQ_release_semaphore: case REQ_query_semaphore: return 1;
         case REQ_init_first_thread: case REQ_create_event: case REQ_event_op:
-        case REQ_query_event: case REQ_close_handle: case REQ_open_key: case REQ_open_directory: case REQ_open_token: case REQ_get_token_sid: case REQ_create_key: case REQ_get_next_thread: return 1;
+        case REQ_query_event: case REQ_close_handle: case REQ_open_key: case REQ_open_directory: case REQ_open_token: case REQ_get_token_sid: case REQ_create_key: case REQ_get_next_thread: case REQ_get_key_value: case REQ_set_key_value: case REQ_terminate_process: case REQ_dup_handle: case REQ_select: return 1;
         default: return 0;
     }
 }
@@ -259,8 +263,8 @@ failed:
     return NULL;
 }
 
-uint32_t wc_wineserver_event(WCWineSession *session, int operation, uint32_t access,
-                            uint32_t *handle, int manual, int *state)
+static uint32_t event_request(WCWineSession *session, int operation, uint32_t access,
+                            uint32_t *handle, int manual, int *state,int *queried_manual)
 {
     volatile uint32_t status = STATUS_UNSUCCESSFUL;
     pthread_mutex_lock(&boundary_mutex);
@@ -297,12 +301,151 @@ uint32_t wc_wineserver_event(WCWineSession *session, int operation, uint32_t acc
     if (!status) {
         if (operation == 0) *handle = reply.create_event_reply.handle;
         if (operation == 1 || operation == 2) *state = reply.event_op_reply.state;
-        if (operation == 3) *state = reply.query_event_reply.state;
+        if (operation == 3) {
+            *state = reply.query_event_reply.state;
+            if(queried_manual)*queried_manual=reply.query_event_reply.manual_reset;
+        }
     }
 finished:
     active_guard = NULL;
     pthread_mutex_unlock(&boundary_mutex);
     return status;
+}
+
+uint32_t wc_wineserver_event(WCWineSession *session,int operation,uint32_t access,uint32_t *handle,int manual,int *state)
+{
+    return event_request(session,operation,access,handle,manual,state,NULL);
+}
+uint32_t wc_wineserver_query_event(WCWineSession *session,uint32_t handle,int *manual,int *state)
+{
+    if(!manual||!state)return STATUS_INVALID_PARAMETER;
+    return event_request(session,3,0,&handle,0,state,manual);
+}
+uint32_t wc_wineserver_poll(WCWineSession *session,const uint32_t *handles,size_t count,int wait_all)
+{
+    volatile uint32_t status=STATUS_UNSUCCESSFUL;
+    if(!handles||!count||count>MAXIMUM_WAIT_OBJECTS||(wait_all!=0&&wait_all!=1))return STATUS_INVALID_PARAMETER;
+    pthread_mutex_lock(&boundary_mutex);
+    jmp_buf guard;active_guard=&guard;
+    if(setjmp(guard)||poisoned||!session)goto finished;
+    if(session->thread->state==TERMINATED){status=STATUS_THREAD_IS_TERMINATING;goto finished;}
+    // Handles may alias one sync object. Satisfying it twice in WaitAll can
+    // underflow a semaphore; reject aliases under the same dispatcher lock.
+    struct object *syncs[MAXIMUM_WAIT_OBJECTS]={0};
+    current=session->thread;clear_error();status=0;
+    for(size_t i=0;i<count;++i) {
+        struct object *object=get_handle_obj(session->process,handles[i],SYNCHRONIZE,NULL);
+        if(!object){status=get_error();break;}
+        syncs[i]=get_obj_sync(object);release_object(object);
+        if(!syncs[i]){status=get_error();if(!status)status=STATUS_OBJECT_TYPE_MISMATCH;break;}
+        if(wait_all)for(size_t j=0;j<i;++j)if(syncs[i]==syncs[j]){status=STATUS_INVALID_PARAMETER;break;}
+        if(status)break;
+    }
+    for(size_t i=0;i<count;++i)if(syncs[i])release_object(syncs[i]);
+    current=NULL;
+    if(status)goto finished;
+    union generic_request request={0};union generic_reply reply={0};
+    struct {union apc_result result;union select_op operation;} data={0};
+    _Static_assert(offsetof(typeof(data),operation)==sizeof(union apc_result),"Wine select payload layout");
+    size_t operation_size=offsetof(union select_op,wait.handles)+count*sizeof(obj_handle_t);
+    data.operation.wait.op=wait_all?SELECT_WAIT_ALL:SELECT_WAIT;
+    for(size_t i=0;i<count;++i)data.operation.wait.handles[i]=handles[i];
+    request.request_header.req=REQ_select;
+    request.select_request.size=operation_size;
+    request.select_request.cookie=1; // Never published: this operation cannot enqueue.
+    request.select_request.timeout=0;
+    set_current_time();
+    if(!transact_data(session->thread,session->requests[1],session->replies[1],&request,&reply,
+                      &data,sizeof(union apc_result)+operation_size))goto finished;
+    status=reply.reply_header.error;
+    // A pending wait here violates this boundary's zero-timeout invariant.
+    // Fail closed before another request can observe an unowned async wait.
+    if(status==STATUS_PENDING||session->thread->wait)wc_server_abort();
+finished:
+    current=NULL;active_guard=NULL;pthread_mutex_unlock(&boundary_mutex);return status;
+}
+uint32_t wc_wineserver_sync(WCWineSession *session,enum WCWineSyncOperation operation,uint32_t access,
+                          uint32_t *handle,int32_t initial,int32_t maximum,WCWineSyncState *result)
+{
+    volatile uint32_t status=STATUS_UNSUCCESSFUL;
+    if(!handle||!result)return STATUS_INVALID_PARAMETER;
+    if(operation<WC_MUTEX_CREATE||operation>WC_SEMAPHORE_QUERY)return STATUS_INVALID_PARAMETER;
+    if(operation==WC_SEMAPHORE_CREATE&&(initial<0||maximum<=0||initial>maximum))return STATUS_INVALID_PARAMETER;
+    if(operation==WC_SEMAPHORE_RELEASE&&initial<=0)return STATUS_INVALID_PARAMETER;
+    *result=(WCWineSyncState){0};
+    pthread_mutex_lock(&boundary_mutex);
+    jmp_buf guard;active_guard=&guard;
+    if(setjmp(guard)||poisoned||!session)goto finished;
+    if(session->thread->state==TERMINATED){status=STATUS_THREAD_IS_TERMINATING;goto finished;}
+    union generic_request request={0};union generic_reply reply={0};
+    switch(operation) {
+        case WC_MUTEX_CREATE:
+            request.request_header.req=REQ_create_mutex;
+            request.create_mutex_request.access=access;request.create_mutex_request.owned=!!initial;break;
+        case WC_MUTEX_RELEASE:
+            request.request_header.req=REQ_release_mutex;request.release_mutex_request.handle=*handle;break;
+        case WC_MUTEX_QUERY:
+            request.request_header.req=REQ_query_mutex;request.query_mutex_request.handle=*handle;break;
+        case WC_SEMAPHORE_CREATE:
+            request.request_header.req=REQ_create_semaphore;request.create_semaphore_request.access=access;
+            request.create_semaphore_request.initial=initial;request.create_semaphore_request.max=maximum;break;
+        case WC_SEMAPHORE_RELEASE:
+            request.request_header.req=REQ_release_semaphore;request.release_semaphore_request.handle=*handle;
+            request.release_semaphore_request.count=initial;break;
+        case WC_SEMAPHORE_QUERY:
+            request.request_header.req=REQ_query_semaphore;request.query_semaphore_request.handle=*handle;break;
+    }
+    if(!transact(session->thread,session->requests[1],session->replies[1],&request,&reply))goto finished;
+    status=reply.reply_header.error;
+    if(!status)switch(operation) {
+        case WC_MUTEX_CREATE:*handle=reply.create_mutex_reply.handle;break;
+        case WC_MUTEX_RELEASE:result->count=1-reply.release_mutex_reply.prev_count;break;
+        case WC_MUTEX_QUERY:
+            result->count=1-reply.query_mutex_reply.count;result->owned=reply.query_mutex_reply.owned;
+            result->abandoned=reply.query_mutex_reply.abandoned;break;
+        case WC_SEMAPHORE_CREATE:*handle=reply.create_semaphore_reply.handle;break;
+        case WC_SEMAPHORE_RELEASE:result->count=reply.release_semaphore_reply.prev_count;break;
+        case WC_SEMAPHORE_QUERY:
+            result->count=reply.query_semaphore_reply.current;result->maximum=reply.query_semaphore_reply.max;break;
+    }
+finished:
+    active_guard=NULL;pthread_mutex_unlock(&boundary_mutex);return status;
+}
+uint32_t wc_wineserver_duplicate(WCWineSession *session,uint32_t source,uint32_t access,uint32_t attributes,uint32_t options,uint32_t *handle)
+{
+    volatile uint32_t status=STATUS_UNSUCCESSFUL;
+    if(!handle)return STATUS_INVALID_PARAMETER;
+    *handle=0;
+    // No CLOSE_SOURCE side effects or cross-process scheduling in this increment.
+    if(options&~2u||attributes&~2u)return STATUS_NOT_SUPPORTED;
+    pthread_mutex_lock(&boundary_mutex);
+    jmp_buf guard;active_guard=&guard;
+    if(setjmp(guard)||poisoned||!session)goto finished;
+    if(session->thread->state==TERMINATED){status=STATUS_THREAD_IS_TERMINATING;goto finished;}
+    union generic_request request={0};union generic_reply reply={0};
+    request.request_header.req=REQ_dup_handle;
+    request.dup_handle_request.src_process=0xffffffffu;request.dup_handle_request.dst_process=0xffffffffu;
+    request.dup_handle_request.src_handle=source;request.dup_handle_request.access=access;
+    request.dup_handle_request.attributes=attributes;request.dup_handle_request.options=options;
+    if(!transact(session->thread,session->requests[1],session->replies[1],&request,&reply))goto finished;
+    status=reply.reply_header.error;if(!status)*handle=reply.dup_handle_reply.handle;
+finished:
+    active_guard=NULL;pthread_mutex_unlock(&boundary_mutex);return status;
+}
+uint32_t wc_wineserver_handle_access(WCWineSession *session,uint32_t handle,uint32_t *access)
+{
+    volatile uint32_t status=STATUS_UNSUCCESSFUL;
+    if(!access)return STATUS_INVALID_PARAMETER;*access=0;
+    pthread_mutex_lock(&boundary_mutex);
+    jmp_buf guard;active_guard=&guard;
+    if(setjmp(guard)||poisoned||!session)goto finished;
+    if(session->thread->state==TERMINATED){status=STATUS_THREAD_IS_TERMINATING;goto finished;}
+    union generic_request request={0};union generic_reply reply={0};
+    request.request_header.req=REQ_get_object_info;request.get_object_info_request.handle=handle;
+    if(!transact(session->thread,session->requests[1],session->replies[1],&request,&reply))goto finished;
+    status=reply.reply_header.error;if(!status)*access=reply.get_object_info_reply.access;
+finished:
+    active_guard=NULL;pthread_mutex_unlock(&boundary_mutex);return status;
 }
 
 uint32_t wc_wineserver_open_name(WCWineSession *session,int kind,uint32_t parent,uint32_t access,
@@ -417,6 +560,48 @@ uint32_t wc_wineserver_next_thread(WCWineSession *session,uint32_t process,uint3
     request.get_next_thread_request.access=access;request.get_next_thread_request.attributes=attributes;request.get_next_thread_request.flags=flags;
     if(!transact(session->thread,session->requests[1],session->replies[1],&request,&reply))goto finished;
     status=reply.reply_header.error;if(!status)*handle=reply.get_next_thread_reply.handle;
+finished:
+    active_guard=NULL;pthread_mutex_unlock(&boundary_mutex);return status;
+}
+
+uint32_t wc_wineserver_value(WCWineSession *session,int operation,uint32_t key,const uint16_t *name,size_t name_bytes,
+    uint32_t *type,void *data,size_t *length)
+{
+    volatile uint32_t status=STATUS_UNSUCCESSFUL;
+    if(!type||!length||name_bytes>4096||name_bytes%2||(name_bytes&&!name)||*length>4096||(*length&&!data))return STATUS_INVALID_PARAMETER;
+    if(operation!=0&&operation!=1)return STATUS_NOT_SUPPORTED;
+    if(operation==1&&*length>4096-name_bytes)return STATUS_INVALID_PARAMETER;
+    unsigned char payload[4096];if(name_bytes)memcpy(payload,name,name_bytes);
+    if(operation==1&&*length)memcpy(payload+name_bytes,data,*length);
+    size_t input=name_bytes+(operation==1?*length:0),capacity=operation==0?*length:0,received=0;
+    pthread_mutex_lock(&boundary_mutex);
+    jmp_buf guard;active_guard=&guard;
+    if(setjmp(guard)||poisoned||!session)goto finished;
+    if(session->thread->state==TERMINATED){status=STATUS_THREAD_IS_TERMINATING;goto finished;}
+    union generic_request request={0};union generic_reply reply={0};
+    if(operation==0){request.request_header.req=REQ_get_key_value;request.get_key_value_request.hkey=key;}
+    else {request.request_header.req=REQ_set_key_value;request.set_key_value_request.hkey=key;request.set_key_value_request.type=*type;request.set_key_value_request.namelen=name_bytes;}
+    if(!transact_io(session->thread,session->requests[1],session->replies[1],&request,&reply,payload,input,data,capacity,&received))goto finished;
+    status=reply.reply_header.error;
+    if(!status&&operation==0){*type=reply.get_key_value_reply.type;*length=reply.get_key_value_reply.total;if(received!=(*length<capacity?*length:capacity))status=STATUS_UNSUCCESSFUL;}
+finished:
+    active_guard=NULL;pthread_mutex_unlock(&boundary_mutex);return status;
+}
+
+uint32_t wc_wineserver_terminate_self(WCWineSession *session,int final,uint32_t code)
+{
+    volatile uint32_t status=STATUS_UNSUCCESSFUL;
+    pthread_mutex_lock(&boundary_mutex);
+    jmp_buf guard;active_guard=&guard;
+    if(setjmp(guard)||poisoned||!session)goto finished;
+    if(session->thread->state==TERMINATED){status=STATUS_THREAD_IS_TERMINATING;goto finished;}
+    union generic_request request={0};union generic_reply reply={0};
+    request.request_header.req=REQ_terminate_process;
+    request.terminate_process_request.handle=final?0xffffffffu:0;request.terminate_process_request.exit_code=code;
+    if(!transact(session->thread,session->requests[1],session->replies[1],&request,&reply))goto finished;
+    status=reply.reply_header.error;
+    if(!status&&!reply.terminate_process_reply.self)status=STATUS_UNSUCCESSFUL;
+    if(!status)session->thread->exit_code=code; // Native host owns final virtual-thread cleanup.
 finished:
     active_guard=NULL;pthread_mutex_unlock(&boundary_mutex);return status;
 }

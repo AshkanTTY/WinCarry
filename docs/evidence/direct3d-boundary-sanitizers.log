@@ -1,0 +1,5 @@
+dxvk boundary oracle passed
+console boundary oracle passed
+bad-context boundary oracle passed
+missing-base boundary oracle passed
+Actual D3D11/DXVK startup reaches the missing Windows Vulkan driver and stops cleanly; unrelated runs cannot satisfy its boundary oracle. Direct3D rendering remains unavailable.

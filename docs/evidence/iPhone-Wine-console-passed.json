@@ -1,0 +1,28 @@
+{
+  "date" : "2026-12-26T17:23:33Z",
+  "developmentSigned" : true,
+  "fexLinked" : true,
+  "fexProbe" : "Not run on device",
+  "jitStatus" : "Native JIT verified",
+  "nativeJITVerified" : true,
+  "normalWineConsoleProbe" : "Wine loader initialized, Win32 console exited 42; general Windows runtime unavailable",
+  "normalWineConsoleVerified" : true,
+  "normalWineInitializationAvailable" : false,
+  "os" : "Version 27.0 (Build 24A437)",
+  "peStartupProbe" : "Not run on device",
+  "peStartupVerified" : false,
+  "processID" : 4513,
+  "signingFlags" : 838873093,
+  "startupServiceTestRevision" : 3,
+  "testedSystemInformationClasses" : [
+
+  ],
+  "testedTokenInformationClasses" : [
+
+  ],
+  "txm" : "Present",
+  "windowsRuntimeAvailable" : false,
+  "wineLoaderProbe" : "Not run on device",
+  "wineProcessProbe" : "Not run on device",
+  "wineServerAndX64Verified" : false
+}

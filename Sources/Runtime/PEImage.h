@@ -25,12 +25,14 @@ public:
     void prepare(uint64_t loadBase, const Resolver &resolve);
     uint32_t exportedFunction(const std::string &name) const;
     uint32_t exportedWritableData(const std::string &name,size_t bytes) const;
+    uint32_t uniqueWritablePointer(uint64_t value) const;
     struct Export { std::string name; uint32_t rva; };
     std::vector<Export> exports() const;
     struct TLS { uint32_t indexRVA = 0, zeroFill = 0; std::vector<uint8_t> data; std::vector<uint32_t> callbacks; };
     TLS tls(uint64_t loadBase) const;
     std::array<uint8_t,64> imageInformation(uint64_t loadBase) const;
     std::vector<uint32_t> pageProtections(uint64_t page) const;
+    std::vector<uint8_t> apiSetSchema() const;
 private:
     struct Range { uint32_t rva = 0, size = 0; };
     struct Section { uint32_t rva, size, flags; };

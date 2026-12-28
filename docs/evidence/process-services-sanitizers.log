@@ -1,0 +1,8 @@
+console passed
+attributes passed
+wrong-exit passed
+early-halt passed
+bad-context passed
+bad-rip passed
+special-files passed
+Seven process-service cases passed: atomic waits, real timeout, mutex/semaphore, attributes, no false startup success and special-file confinement

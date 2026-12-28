@@ -50,6 +50,7 @@ struct LauncherView: View {
             importSheet.interactiveDismissDisabled(model.importing)
         }
         .sheet(isPresented: $showCredits) { credits }
+        .sheet(isPresented: $model.interactiveSheetVisible, onDismiss: { model.cancelInteractiveProbe() }) { InteractiveDiagnosticSheet(model: model) }
         .alert("Session unavailable", isPresented: Binding(get: { model.alert != nil }, set: { if !$0 { model.alert = nil } })) {
             Button("OK") { model.alert = nil }
         } message: { Text(model.alert ?? "") }
@@ -296,6 +297,49 @@ struct LauncherView: View {
                     .font(.system(size: 13, weight: .semibold)).disabled(model.nativeDiagnosticBusy || !model.fexLinked)
                     .accessibilityIdentifier("wine-startup-probe")
                 Text(model.startupProbeStatus).font(.system(size: 11)).foregroundStyle(Palette.muted)
+                Button("Run Wine Win32 console test") { model.runConsoleProbe() }
+                    .font(.system(size: 13, weight: .semibold)).disabled(model.nativeDiagnosticBusy || !model.fexLinked)
+                    .accessibilityIdentifier("wine-console-probe")
+                Text(model.consoleProbeStatus).font(.system(size: 11)).foregroundStyle(Palette.muted)
+                Button("Run Wine software bitmap test") { model.runGraphicsProbe() }
+                    .font(.system(size: 13, weight: .semibold)).disabled(model.nativeDiagnosticBusy || !model.fexLinked)
+                    .accessibilityIdentifier("wine-graphics-probe")
+                Text(model.graphicsProbeStatus).font(.system(size: 11)).foregroundStyle(Palette.muted)
+                if let preview = model.graphicsPreview {
+                    Image(uiImage: preview).resizable().interpolation(.none).aspectRatio(contentMode: .fit)
+                        .accessibilityLabel("Guest-rendered Wine software bitmap").accessibilityIdentifier("wine-bitmap-preview")
+                    Text("Memory bitmap preview · Fixed GDI surface test")
+                        .font(.system(size: 11)).foregroundStyle(Palette.muted)
+                }
+                Button("Run Wine window/display test") { model.runWindowProbe() }
+                    .font(.system(size: 13, weight: .semibold)).disabled(model.nativeDiagnosticBusy || !model.fexLinked)
+                    .accessibilityIdentifier("wine-window-probe")
+                Text(model.windowProbeStatus).font(.system(size: 11)).foregroundStyle(Palette.muted)
+                Button("Run interactive Windows GUI + Metal test") { model.runInteractiveProbe() }
+                    .font(.system(size: 13, weight: .semibold)).disabled(model.nativeDiagnosticBusy || !model.fexLinked)
+                    .accessibilityIdentifier("interactive-gpu-probe")
+                Text(model.interactiveStatus).font(.system(size: 11)).foregroundStyle(Palette.muted)
+                Button("Run Direct3D startup check") { model.runDirect3DProbe() }
+                    .font(.system(size: 13, weight: .semibold)).disabled(model.nativeDiagnosticBusy || !model.fexLinked)
+                    .accessibilityIdentifier("direct3d-startup-probe")
+                Text(model.direct3DStatus).font(.system(size: 11)).foregroundStyle(Palette.muted)
+                Button("Run native Vulkan GPU test") { model.runVulkanProbe() }
+                    .font(.system(size: 13, weight: .semibold)).disabled(model.nativeDiagnosticBusy)
+                    .accessibilityIdentifier("vulkan-gpu-probe")
+                Text(model.vulkanStatus).font(.system(size: 11)).foregroundStyle(Palette.muted)
+                if let preview = model.vulkanPreview {
+                    Image(uiImage: preview).resizable().interpolation(.none).frame(width: 96, height: 96)
+                        .accessibilityLabel("Vulkan GPU clear readback").accessibilityIdentifier("vulkan-gpu-preview")
+                    Text("Native Vulkan test · Windows Direct3D remains unavailable")
+                        .font(.system(size: 11)).foregroundStyle(Palette.muted)
+                }
+                if let preview = model.windowPreview {
+                    Image(uiImage: preview).resizable().interpolation(.none).aspectRatio(contentMode: .fit)
+                        .accessibilityLabel("Windows window software display").accessibilityIdentifier("wine-window-preview")
+                    Text("Live window frames: \(model.windowLiveFrames)").font(.system(size: 11)).foregroundStyle(Palette.muted)
+                    Text("Fixed popup window test · General Windows GUI support remains incomplete")
+                        .font(.system(size: 11)).foregroundStyle(Palette.muted)
+                }
                 Divider()
                 Text("Test hardware: iPhone 13 Pro Max · A15 · 6 GB").font(.system(size: 11)).foregroundStyle(Palette.muted)
                 Text("Drunken Goddess Reflux compatibility is untested.").font(.system(size: 11)).foregroundStyle(Palette.muted)
@@ -345,6 +389,9 @@ struct LauncherView: View {
                     Link("FEX iOS port · Will Faust", destination: URL(string: "https://github.com/willfaust/FEX")!)
                     Link("Wine library port · Will Faust", destination: URL(string: "https://github.com/willfaust/wine")!)
                     Link("StikDebug / StikJIT · contributors", destination: URL(string: "https://github.com/StikDebug/StikJIT")!)
+                    Link("MoltenVK · Brenwill, Khronos & contributors", destination: URL(string: "https://github.com/KhronosGroup/MoltenVK")!)
+                    Link("DXVK · DXVK contributors", destination: URL(string: "https://github.com/doitsujin/dxvk")!)
+                    Text("MoltenVK 1.4.2 supplies the native Vulkan diagnostic. DXVK 3.2.1 DLLs are staged for integration; the Windows Vulkan bridge and Direct3D execution remain unfinished.").font(.footnote)
                     Text("Device builds link FEX and include a Wine DLL for the restricted loader test. Steam's required host services are unfinished. WinCarry's host adapters are original. The credited library ports carry GPL-3.0-or-later terms in addition to upstream notices; bundled texts are available below.").font(.footnote)
                     NavigationLink("Bundled license texts") { LicenseListView() }
                 }

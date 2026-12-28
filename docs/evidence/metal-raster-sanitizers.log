@@ -1,0 +1,2 @@
+Metal device: Apple M2
+300 GPU/CPU differential cases passed; 118 actual GPU commands; invalid inputs/no-op guards passed

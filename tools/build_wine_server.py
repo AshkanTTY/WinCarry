@@ -56,7 +56,7 @@ def build(platform, jobs, sanitize=False):
         import shutil
         assets = ROOT / "build/WineServerAssets"
         assets.mkdir(exist_ok=True)
-        for name in ("l_intl.nls","locale.nls","c_1252.nls","c_437.nls"):
+        for name in ("l_intl.nls","locale.nls","c_1252.nls","c_437.nls","c_20127.nls","sortdefault.nls","normnfc.nls","normnfd.nls","normnfkc.nls","normnfkd.nls","normidna.nls"):
             shutil.copyfile(ROOT / "Dependencies/Wine/nls" / name, assets / name)
 
 

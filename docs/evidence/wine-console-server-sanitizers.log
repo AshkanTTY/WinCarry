@@ -1,0 +1,29 @@
+libtool: warning: 'mach.o' has no symbols
+libtool: warning: 'procfs.o' has no symbols
+libtool: warning: 'ptrace.o' has no symbols
+/Users/ashkan/Codex/PC-Vulkan/build/WineServer-macos-asan/libWinCarryWineServer.a
+/Users/ashkan/Codex/PC-Vulkan/build/Wine-iOS-Source/server/registry.c:832:45: runtime error: member access within null pointer of type 'struct key'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/ashkan/Codex/PC-Vulkan/build/Wine-iOS-Source/server/registry.c:832:45 
+Wine server test 1: 42 (Wine server process 32/thread 36: event lifecycle passed; scheduler unavailable)
+Wine server test 2: 42 (Wine server process 48/thread 52: event lifecycle passed; scheduler unavailable)
+Wine server test 3: 42 (Wine server process 64/thread 68: event lifecycle passed; scheduler unavailable)
+Wine server test 4: 42 (Wine server process 80/thread 84: event lifecycle passed; scheduler unavailable)
+Wine server test 5: 42 (Wine server process 96/thread 100: event lifecycle passed; scheduler unavailable)
+Wine server test 6: 42 (Wine server process 112/thread 116: event lifecycle passed; scheduler unavailable)
+Wine server test 7: 42 (Wine server process 128/thread 132: event lifecycle passed; scheduler unavailable)
+Wine server test 8: 42 (Wine server process 144/thread 148: event lifecycle passed; scheduler unavailable)
+Wine server test 9: 42 (Wine server process 160/thread 164: event lifecycle passed; scheduler unavailable)
+Wine server test 10: 42 (Wine server process 176/thread 180: event lifecycle passed; scheduler unavailable)
+Wine server test 11: 42 (Wine server process 192/thread 196: event lifecycle passed; scheduler unavailable)
+Wine server test 12: 42 (Wine server process 208/thread 212: event lifecycle passed; scheduler unavailable)
+Wine server test 13: 42 (Wine server process 224/thread 228: event lifecycle passed; scheduler unavailable)
+Wine server test 14: 42 (Wine server process 240/thread 244: event lifecycle passed; scheduler unavailable)
+Wine server test 15: 42 (Wine server process 256/thread 260: event lifecycle passed; scheduler unavailable)
+Wine server test 16: 42 (Wine server process 272/thread 276: event lifecycle passed; scheduler unavailable)
+Wine server test 17: 42 (Wine server process 288/thread 292: event lifecycle passed; scheduler unavailable)
+Wine server test 18: 42 (Wine server process 304/thread 308: event lifecycle passed; scheduler unavailable)
+Wine server test 19: 42 (Wine server process 320/thread 324: event lifecycle passed; scheduler unavailable)
+Wine server test 20: 42 (Wine server process 336/thread 340: event lifecycle passed; scheduler unavailable)
+Real Wine server: 20 process/thread sessions and event/key/directory/token lifecycles passed; CWD and descriptor count stable
+Different storage directory rejected without poisoning the existing session namespace
+Dispatcher-driven thread destruction and subsequent session recovery passed

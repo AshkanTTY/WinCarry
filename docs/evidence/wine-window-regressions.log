@@ -1,0 +1,8 @@
+wine-window passed (exit 0)
+window-queue-limit passed (exit 0)
+window-hidden passed (exit 5)
+window-wrong-exit passed (exit 5)
+window-bad-pointer passed (exit 5)
+window-empty-queue passed (exit 5)
+wine-graphics passed (exit 5)
+Window lifecycle, failed creation, invalid procedure/pointers, bounded/coalesced messages, self-destruction, live display and capture oracles passed

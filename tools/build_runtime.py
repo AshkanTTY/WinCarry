@@ -30,7 +30,7 @@ def fetch():
     run("git", "submodule", "update", "--init", "--depth", "1", *FEX_SUBMODULES, cwd=ROOT / "Dependencies/FEX")
 
 
-def fex(jobs, host=False, wine=False, x64=False, process=False, startup=False):
+def fex(jobs, host=False, wine=False, x64=False, process=False, startup=False,sanitize=False):
     source = ROOT / "Dependencies/FEX"
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
     if revision != LOCK["FEX"]["revision"]:
@@ -60,12 +60,14 @@ def fex(jobs, host=False, wine=False, x64=False, process=False, startup=False):
             "External/xxhash/cmake_unofficial/libxxhash.a"]]
         binary = build / "wincarry-fex-host-smoke"
         run("xcrun", "--sdk", "macosx", "clang++", "-std=c++20", "-arch", "arm64", "-mmacosx-version-min=14.0",
-            "-DWINCARRY_HOST_SMOKE=1", "-DARCHITECTURE_arm64=1", *[f"-I{path}" for path in include],
+            "-DWINCARRY_HOST_SMOKE=1", "-DARCHITECTURE_arm64=1", "-fobjc-arc",
+            *(["-fsanitize=address,undefined","-fno-omit-frame-pointer","-g"] if sanitize else []),
+            *[f"-I{path}" for path in include],
             ROOT / "tools/fex_host_smoke.cpp", ROOT / "Sources/Runtime/FEXProbe.cpp",
             ROOT / "Sources/Runtime/WineHost.cpp", ROOT / "Sources/Runtime/WineX64.cpp",
             ROOT / "Sources/Runtime/PEImage.cpp", ROOT / "Sources/Runtime/GuestMemory.cpp",
-            ROOT / "Sources/Runtime/GuestNT.cpp", ROOT / "Sources/Runtime/GuestFiles.cpp", ROOT / "Sources/Runtime/GuestProcess.cpp",
-            ROOT / "build/WineServer-macos/libWinCarryWineServer.a", *libraries, "-o", binary)
+            ROOT / "Sources/Runtime/GuestNT.cpp", ROOT / "Sources/Runtime/GuestSynchronization.cpp", ROOT / "Sources/Runtime/GuestFiles.cpp", ROOT / "Sources/Runtime/GuestGraphics.cpp", ROOT / "Sources/Runtime/GuestWindows.cpp", ROOT / "Sources/Runtime/GuestWindowInput.cpp", ROOT / "Sources/Runtime/InputChannel.cpp", ROOT / "Sources/Runtime/MetalRaster.mm", ROOT / "Sources/Runtime/GuestProcess.cpp",
+            ROOT / "build/WineServer-macos/libWinCarryWineServer.a", *libraries,"-framework","Metal","-framework","Foundation", "-o", binary)
         if startup:
             storage=ROOT / "build/WineServer-macos/storage"
             run(binary,ROOT / "build/WineStartupDiagnostic","startup.exe",ROOT / "Dependencies/Wine/nls",storage,"0","startup")
@@ -86,7 +88,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["fetch", "fex", "host-smoke", "host-wine", "host-wine-x64", "host-wine-process", "host-wine-startup"])
     parser.add_argument("--jobs", type=int, default=6)
+    parser.add_argument("--sanitize",action="store_true",help="Instrument the original host adapter; dependency libraries remain unchanged")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
-    fetch() if args.action == "fetch" else fex(args.jobs, host=args.action.startswith("host-"), wine=args.action == "host-wine", x64=args.action == "host-wine-x64", process=args.action == "host-wine-process",startup=args.action=="host-wine-startup")
+    if args.sanitize and not args.action.startswith("host-"):parser.error("--sanitize requires a host action")
+    fetch() if args.action == "fetch" else fex(args.jobs, host=args.action.startswith("host-"), wine=args.action == "host-wine", x64=args.action == "host-wine-x64", process=args.action == "host-wine-process",startup=args.action=="host-wine-startup",sanitize=args.sanitize)

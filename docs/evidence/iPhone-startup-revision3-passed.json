@@ -1,0 +1,32 @@
+{
+  "date" : "2026-12-26T17:23:58Z",
+  "developmentSigned" : true,
+  "fexLinked" : true,
+  "fexProbe" : "Not run on device",
+  "jitStatus" : "Native JIT verified",
+  "nativeJITVerified" : true,
+  "normalWineConsoleProbe" : "Not run on device",
+  "normalWineConsoleVerified" : false,
+  "normalWineInitializationAvailable" : false,
+  "os" : "Version 27.0 (Build 24A437)",
+  "peStartupProbe" : "PE startup, TLS, DLL lifecycle, Wine heap and file tests passed; full Wine initialization unavailable",
+  "peStartupVerified" : true,
+  "processID" : 4570,
+  "signingFlags" : 838873093,
+  "startupServiceTestRevision" : 3,
+  "testedSystemInformationClasses" : [
+    0,
+    93,
+    102,
+    114,
+    1000
+  ],
+  "testedTokenInformationClasses" : [
+    1
+  ],
+  "txm" : "Present",
+  "windowsRuntimeAvailable" : false,
+  "wineLoaderProbe" : "Not run on device",
+  "wineProcessProbe" : "Not run on device",
+  "wineServerAndX64Verified" : false
+}

@@ -1,6 +1,12 @@
 # Runtime integration status
 
+The latest [Direct3D/process continuation](DIRECT3D_PROCESS.md) adds finite Wine waits, mutexes/semaphores, protected API-set resolution, genuine self process/thread handles and private read-only file services. Native Vulkan GPU work passes on the A15. Actual DXVK initialization reaches the missing Windows Vulkan driver and stops cleanly. The guest/native graphics bridge, compatible Direct3D feature path, scheduling and persistent prefix remain unfinished.
+
 ## What is present
+
+The newest diagnostic extends the popup to parent/custom child ownership, geometry, focus/capture and native touch/text input. Original Metal kernels perform the admitted GDI fill/copy, and an MTKView presents device drawables. Both physical input and cancel/restart tests pass; current GPU/input reports and every pixel match the verified host path. [Interactive GUI/input/Metal scope](INTERACTIVE_GPU.md). Direct3D and general runtime flags remain false.
+
+The newest fixed GUI path creates a real Wine user32 popup, delivers its messages to the x64 procedure through FEX, and presents a live software frame in the native UI. It passes on the iPhone with matching host/device pixels. [Window integration](WINDOWING.md) describes the bounds, original callback/display implementation and owned shared metadata. General GUI/Windows availability stays false.
 
 - Direct Wine, FEX, and StikJIT reference revisions are pinned in Dependencies.lock.json.
 - FEX's native ARM64 iOS libraries build from source and link into the device app.
@@ -25,15 +31,15 @@ The original diagnostic crash was corrected by initializing the guest segment ta
 
 Wine's native ARM64 ntdll.dll is built and bundled for a restricted loader test. Our original loader maps the DLL and an original Windows ARM64 executable, performs relocations and import resolution, and runs the executable against Wine's RtlCompareMemory API. This test passed on the physical iPhone. It bypasses DLL/process initialization and does not use FEX; it does not establish a normal Windows process.
 
-The app still uses UnavailableWindowsRuntime for all user-selected Windows/Steam launches. The basic FEX CPU diagnostic provides no Windows services. The combined x64 test has a restricted original NT gateway to actual embedded Wine server event operations; normal process startup and broad Windows services are still absent. Wine's hybrid ARM64X ntdll (ARM64 + ARM64EC) also builds, but our diagnostic loader intentionally does not accept that machine type yet. See [Wine host integration](WINE_HOST.md).
+The app still uses UnavailableWindowsRuntime for all user-selected Windows/Steam launches. The basic FEX CPU diagnostic provides no Windows services. Later diagnostics run Wine's own loader and a fixed Win32 console, including real server-backed event queries and handle duplication. A Wine win32u/FEX workload also draws a software memory bitmap through the original host boundary and shows its native preview on the phone. These fixed paths do not supply broad application, window/display, or accelerated graphics support. Wine's hybrid ARM64X ntdll also builds, but native ARM64EC interoperability remains unfinished. See [Wine host integration](WINE_HOST.md) and [software graphics](SOFTWARE_GRAPHICS.md).
 
 Original integration work remains for:
 
-1. Finish the Wine DLL set beyond ntdll and normal process startup. Expand the working x64 FEX/Wine route or implement native ARM64EC interoperability.
-2. iOS PE loading, TLS/TEB setup, and exception/signal translation.
+1. Expand the directly built Wine DLL set and fixed normal startup path to general applications. Expand the working x64 FEX/Wine route or implement native ARM64EC interoperability.
+2. Generalize the working PE/TLS/TEB path and implement exception/signal translation.
 3. Wine's process/server semantics adapted to the iOS app's lifetime and process restrictions.
 4. Prefix initialization and the registry/system DLL installation.
-5. A graphics translation backend and UIKit/Metal display driver.
+5. Actual Windows window/message support, a native display driver and accelerated graphics translation beyond the verified memory bitmap.
 6. Windows input, audio, synchronization, filesystem semantics, and session cleanup.
 7. Installing Valve's official Steam client and verifying its login, download, and multi-process behavior.
 8. Installing the licensed Steam app 4150720 and measuring rendering, input, audio, saves, memory, and stability on the real device.
@@ -64,4 +70,6 @@ Source: https://store.steampowered.com/app/4150720/
 
 ## Original process/DLL startup diagnostic
 
-`GuestProcess` adds a restricted original TEB/PEB/TLS environment and dependent DLL startup/rollback sequence. On the Mac and physical iPhone, the Windows fixture passes Wine heap and read-only file API checks through FEX, plus real Wine key/directory opens. The real Wine loader is a separate incomplete route and stops at `NtQuerySystemInformation`; normal Wine initialization remains unavailable. The System startup diagnostic runs the original fixtures only. The expanded physical-device test passed with native JIT verified and normalWineInitializationAvailable=false. See [verification evidence](VERIFICATION.md).
+`GuestProcess` adds a restricted original TEB/PEB/TLS environment and dependent DLL startup/rollback sequence. On the Mac and physical iPhone, the Windows fixture passes Wine heap and read-only file API checks through FEX, plus real Wine key/directory opens. The separate normal-loader route now passes a fixed Win32 console program on the Mac and iPhone, including Wine DLL initialization and exit 42. General Windows startup remains unavailable. The System startup diagnostic runs the original fixtures only. The expanded physical-device test passed with native JIT verified and normalWineInitializationAvailable=false. See [verification evidence](VERIFICATION.md).
+
+The continuation supplies bounded system information, actual Wine token/registry-value/thread services, private image sections and FEX invalidation, and read-only Wine NLS data. A separate System console action records `normalWineConsoleVerified`; it does not change the general backend. The legacy `normalWineInitializationAvailable` flag reserves general launch capability and remains false. Guest defaults are en-US and UTC. See the [roadmap](ROADMAP.md) and [host boundary](WINE_HOST.md) for scope and incomplete exception/process/GUI support.

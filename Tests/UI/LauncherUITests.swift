@@ -206,6 +206,179 @@ final class LauncherUITests: XCTestCase {
         #endif
     }
 
+    func testPhysicalVulkanGPU() throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("The pinned MoltenVK distribution is for the physical device.")
+        #else
+        continueAfterFailure = false
+        let app = XCUIApplication();app.launch()
+        app.buttons["tab-system"].tap()
+        let probe = app.buttons["vulkan-gpu-probe"]
+        XCTAssertTrue(probe.waitForExistence(timeout: 10))
+        for _ in 0..<12 where !probe.isHittable { app.swipeUp() }
+        XCTAssertTrue(probe.isHittable);probe.tap()
+        let passed = app.staticTexts["Vulkan GPU clear/readback passed; Direct3D remains unavailable"]
+        XCTAssertTrue(passed.waitForExistence(timeout: 30))
+        for _ in 0..<3 where !app.images["vulkan-gpu-preview"].isHittable { app.swipeUp() }
+        XCTAssertTrue(app.images["vulkan-gpu-preview"].exists)
+        capture("physical-vulkan-gpu-result", app: app)
+        #endif
+    }
+
+    func testPhysicalWineConsoleDiagnostic() throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("Wine server/FEX execution requires the physical iPhone.")
+        #else
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        app.buttons["tab-system"].tap()
+        let enable = app.buttons["enable-jit"]
+        XCTAssertTrue(enable.waitForExistence(timeout: 5))
+        for _ in 0..<5 where !enable.isHittable { app.swipeUp() }
+        enable.tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        if springboard.alerts.buttons["Open"].waitForExistence(timeout: 3) { springboard.alerts.buttons["Open"].tap() }
+        confirmStikDebugRequest(app: app)
+        XCTAssertTrue(app.staticTexts["Native JIT verified"].waitForExistence(timeout: 100))
+        let probe = app.buttons["wine-console-probe"]
+        for _ in 0..<6 where !probe.isHittable { app.swipeUp() }
+        XCTAssertTrue(probe.isHittable)
+        probe.tap()
+        XCTAssertTrue(app.staticTexts["Wine loader initialized, Win32 console exited 42; general Windows runtime unavailable"].waitForExistence(timeout: 60))
+        capture("physical-wine-console-result", app: app)
+        let direct3d = app.buttons["direct3d-startup-probe"]
+        for _ in 0..<8 where !direct3d.isHittable { app.swipeUp() }
+        XCTAssertTrue(direct3d.isHittable);direct3d.tap()
+        let held = app.staticTexts["DXVK startup reached the Windows Vulkan driver; driver bridge is unavailable"]
+        XCTAssertTrue(held.waitForExistence(timeout: 60))
+        for _ in 0..<6 where !held.isHittable { app.swipeUp() }
+        XCTAssertTrue(held.isHittable)
+        capture("physical-direct3d-startup-boundary", app: app)
+        #endif
+    }
+
+    func testPhysicalWineGraphicsDiagnostic() throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("Wine/FEX bitmap execution requires the physical iPhone.")
+        #else
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        app.buttons["tab-system"].tap()
+        let enable = app.buttons["enable-jit"]
+        XCTAssertTrue(enable.waitForExistence(timeout: 5))
+        for _ in 0..<5 where !enable.isHittable { app.swipeUp() }
+        enable.tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        if springboard.alerts.buttons["Open"].waitForExistence(timeout: 3) { springboard.alerts.buttons["Open"].tap() }
+        confirmStikDebugRequest(app: app)
+        XCTAssertTrue(app.staticTexts["Native JIT verified"].waitForExistence(timeout: 100))
+        let probe = app.buttons["wine-graphics-probe"]
+        for _ in 0..<8 where !probe.isHittable { app.swipeUp() }
+        XCTAssertTrue(probe.isHittable)
+        probe.tap()
+        XCTAssertTrue(app.staticTexts["Wine software bitmap rendered; windows and Steam remain unavailable"].waitForExistence(timeout: 60))
+        let preview = app.images["wine-bitmap-preview"]
+        XCTAssertTrue(preview.exists)
+        for _ in 0..<3 where !preview.isHittable { app.swipeUp() }
+        app.swipeUp()
+        capture("physical-wine-software-bitmap", app: app)
+        #endif
+    }
+
+    func testPhysicalWineWindowDiagnostic() throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("Wine/FEX window execution requires the physical iPhone.")
+        #else
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        app.buttons["tab-system"].tap()
+        let enable = app.buttons["enable-jit"]
+        XCTAssertTrue(enable.waitForExistence(timeout: 5))
+        for _ in 0..<5 where !enable.isHittable { app.swipeUp() }
+        enable.tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        if springboard.alerts.buttons["Open"].waitForExistence(timeout: 3) { springboard.alerts.buttons["Open"].tap() }
+        confirmStikDebugRequest(app: app)
+        XCTAssertTrue(app.staticTexts["Native JIT verified"].waitForExistence(timeout: 100))
+        let probe = app.buttons["wine-window-probe"]
+        for _ in 0..<10 where !probe.isHittable { app.swipeUp() }
+        XCTAssertTrue(probe.isHittable)
+        probe.tap()
+        XCTAssertTrue(app.staticTexts["Wine window, messages and software display passed; Steam remains unavailable"].waitForExistence(timeout: 90))
+        XCTAssertTrue(app.images["wine-window-preview"].exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "Live window frames: [1-9][0-9]*")).firstMatch.exists)
+        app.swipeUp()
+        capture("physical-wine-window-display", app: app)
+        #endif
+    }
+
+    func testPhysicalInteractiveGUIAndMetal() throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("Wine/FEX interactive GPU execution requires the physical iPhone.")
+        #else
+        continueAfterFailure = false
+        let app = XCUIApplication(); app.launch()
+        prepareInteractiveJIT(app)
+        try completeInteractiveScene(app)
+        capture("physical-interactive-windows-Metal", app: app)
+        #endif
+    }
+
+    func testPhysicalInteractiveCancelAndRestart() throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("Wine/FEX interactive GPU execution requires the physical iPhone.")
+        #else
+        continueAfterFailure = false
+        let app = XCUIApplication(); app.launch()
+        prepareInteractiveJIT(app)
+        let probe = app.buttons["interactive-gpu-probe"]
+        for _ in 0..<10 where !probe.isHittable { app.swipeUp() }
+        XCTAssertTrue(probe.isHittable); probe.tap()
+        let frames = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "Metal presented frames: [1-9][0-9]*")).firstMatch
+        XCTAssertTrue(frames.waitForExistence(timeout: 90))
+        app.buttons["interactive-keyboard"].tap()
+        app.buttons["Close"].tap()
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in probe.exists && probe.isEnabled }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 20), .completed)
+        try completeInteractiveScene(app)
+        capture("physical-interactive-cancel-restart", app: app)
+        #endif
+    }
+
+    private func prepareInteractiveJIT(_ app: XCUIApplication) {
+        app.buttons["tab-system"].tap()
+        let enable = app.buttons["enable-jit"]
+        XCTAssertTrue(enable.waitForExistence(timeout: 5))
+        for _ in 0..<5 where !enable.isHittable { app.swipeUp() }
+        enable.tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        if springboard.alerts.buttons["Open"].waitForExistence(timeout: 3) { springboard.alerts.buttons["Open"].tap() }
+        confirmStikDebugRequest(app: app)
+        XCTAssertTrue(app.staticTexts["Native JIT verified"].waitForExistence(timeout: 100))
+    }
+
+    private func completeInteractiveScene(_ app: XCUIApplication) throws {
+        let probe = app.buttons["interactive-gpu-probe"]
+        for _ in 0..<10 where !probe.isHittable { app.swipeUp() }
+        XCTAssertTrue(probe.isHittable); probe.tap()
+        let frames = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "Metal presented frames: [1-9][0-9]*")).firstMatch
+        XCTAssertTrue(frames.waitForExistence(timeout: 90))
+        let surface = app.descendants(matching: .any).matching(identifier: "interactive-metal-surface").firstMatch
+        XCTAssertTrue(surface.isHittable)
+        surface.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.49)).tap()
+        app.buttons["interactive-keyboard"].tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.typeText("A\n")
+        XCTAssertTrue(app.staticTexts["Windows child GUI, input and Metal GDI passed; Direct3D and Steam remain unavailable"].waitForExistence(timeout: 30))
+        let settled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            !app.keyboards.firstMatch.exists && app.staticTexts["interactive-direct3d-status"].isHittable
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [settled], timeout: 5), .completed)
+    }
+
     private func confirmStikDebugRequest(app: XCUIApplication) {
         let stik = XCUIApplication(bundleIdentifier: "com.stik.stikdebug")
         let allow = stik.buttons["Enable and Run Script"]

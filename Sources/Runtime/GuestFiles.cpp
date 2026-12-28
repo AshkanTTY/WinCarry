@@ -20,14 +20,20 @@ GuestNT::~GuestNT(){for(const auto &[handle,file]:files)close(file.descriptor);i
 void GuestNT::openRoot(const char *path){root=open(path,O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);if(root<0)throw std::runtime_error("Cannot open private runtime directory");}
 void GuestNT::openNls(const char *path){nlsRoot=open(path,O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);if(nlsRoot<0)throw std::runtime_error("Cannot open NLS directory");}
 uint32_t GuestNT::fileService(const std::string &name,const uint64_t *r){
-    auto valid=[&](uint64_t at,uint64_t size,bool writing=true){return memory.access(at,size,writing);};
+    auto valid=[&](uint64_t at,uint64_t size,bool writing=true){return guestAccess(at,size,writing);};
     auto arg=[&](unsigned i,uint64_t &value){if(r[4]>UINT64_MAX-40-8*(i-4))return false;uint64_t at=r[4]+40+8*(i-4);if(!valid(at,8,false))return false;value=get<uint64_t>(at);return true;};
     auto io=[&](uint64_t at,uint32_t status,uint64_t bytes){put<uint64_t>(at,status);put<uint64_t>(at+8,bytes);};
-    if(name=="NtOpenFile"){
+    if(name=="NtOpenFile"||name=="NtCreateFile"||name=="NtQueryAttributesFile"||name=="NtQueryFullAttributesFile"){
+        bool create=name=="NtCreateFile",query=name=="NtQueryAttributesFile"||name=="NtQueryFullAttributesFile",full=name=="NtQueryFullAttributesFile";
+        uint64_t attributes=query?r[10]:r[8];
         if(root<0)return ntUnsupported;
-        if(!valid(r[10],8)||!valid(r[8],48,false)||!valid(r[9],16))return bad;
-        if(get<uint32_t>(r[8])!=48||get<uint64_t>(r[8]+8))return ntUnsupported;
-        uint64_t string=get<uint64_t>(r[8]+16);
+        if(!valid(attributes,48,false))return bad;
+        if(query){if(!valid(r[2],full?56:40))return bad;}
+        else if(!valid(r[10],8)||!valid(r[9],16))return bad;
+        if(get<uint32_t>(attributes)!=48||get<uint64_t>(attributes+8))return ntUnsupported;
+        if((query||create)&&(get<uint64_t>(attributes+32)||get<uint64_t>(attributes+40)||
+                   (get<uint32_t>(attributes+24)&~0x40u)))return ntUnsupported;
+        uint64_t string=get<uint64_t>(attributes+16);
         if(!valid(string,16,false))return bad;
         uint16_t length=get<uint16_t>(string),maximum=get<uint16_t>(string+2);
         uint64_t pointer=get<uint64_t>(string+8);
@@ -42,22 +48,46 @@ uint32_t GuestNT::fileService(const std::string &name,const uint64_t *r){
         if(ascii.starts_with("windows\\system32\\"))ascii.erase(0,17);
         if(ascii.find_first_of("/\\:")!=std::string::npos||ascii=="."||ascii=="..")return 0xc0000033;
         // This fixture runtime is read-only. No access to host paths or writes.
-        if(r[2]&(2|4|16|256|0x40000000ULL|0x10000000ULL))return 0xc0000022;
-        uint64_t sharing,options;
-        if(!arg(4,sharing)||!arg(5,options))return bad;
+        if(!query&&(uint32_t(r[2])&(2|4|16|256|0x10000u|0x40000u|0x80000u|0x40000000u|0x10000000u)))return 0xc0000022;
+        uint64_t sharing=0,options=0;
+        if(create) {
+            uint64_t allocation=0,attributes=0,disposition=0,ea=0,eaLength=0;
+            if(!arg(4,allocation)||!arg(5,attributes)||!arg(6,sharing)||!arg(7,disposition)||!arg(8,options)||!arg(9,ea)||!arg(10,eaLength))return bad;
+            if(allocation&&!valid(allocation,8,false))return bad;
+            if(uint32_t(disposition)>5)return invalid;
+            if(uint32_t(disposition)!=1)return 0xc0000022; // Read-only runtime; never create/truncate.
+            if((allocation&&get<uint64_t>(allocation))||ea||uint32_t(eaLength)||(uint32_t(attributes)&~0x80u))return ntUnsupported;
+        } else if(!query&&(!arg(4,sharing)||!arg(5,options)))return bad;
         sharing=uint32_t(sharing);options=uint32_t(options);
         if(sharing&~7ULL)return invalid;
         if(options&~(1ULL|0x20ULL|0x40ULL))return ntUnsupported;
         int descriptor=ascii.empty()?dup(root):openat(root,ascii.c_str(),O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);
-        if(descriptor<0)return error();
+        if(descriptor<0) {
+            uint32_t status=error();
+#ifdef WINCARRY_HOST_SMOKE
+            std::fprintf(stderr,"[WinCarry-PrivateFile] %s -> %08x\n",ascii.c_str(),status);
+#endif
+            return status;
+        }
         if(fcntl(descriptor,F_SETFD,FD_CLOEXEC)){uint32_t status=error();close(descriptor);return status;}
         struct stat stat{};if(fstat(descriptor,&stat)){uint32_t status=error();close(descriptor);return status;}
         if(!S_ISREG(stat.st_mode)&&!S_ISDIR(stat.st_mode)){close(descriptor);return ntUnsupported;}
+        if(query) {
+            close(descriptor);
+            uint8_t output[56]={};
+            auto set=[&](size_t offset,auto value){std::memcpy(output+offset,&value,sizeof(value));};
+            set(0,filetime(stat.st_birthtimespec.tv_sec));set(8,filetime(stat.st_atimespec.tv_sec));
+            set(16,filetime(stat.st_mtimespec.tv_sec));set(24,filetime(stat.st_ctimespec.tv_sec));
+            uint32_t flags=S_ISDIR(stat.st_mode)?0x10:0x20;
+            if(full){set(32,uint64_t(stat.st_blocks)*512);set(40,uint64_t(stat.st_size));set(48,flags);}
+            else set(32,flags);
+            std::memcpy(reinterpret_cast<void *>(r[2]),output,full?56:40);return 0;
+        }
         if((options&1)&&!S_ISDIR(stat.st_mode)){close(descriptor);return 0xc0000103;}
         if((options&0x40)&&S_ISDIR(stat.st_mode)){close(descriptor);return 0xc00000ba;}
         if(files.size()>=256){close(descriptor);return 0xc000011f;}
         uint32_t handle=nextFile++;
-        try{files.emplace(handle,File{descriptor,std::move(path)});}catch(...){close(descriptor);throw;}
+        try{files.emplace(handle,File{descriptor,std::move(path),ascii});}catch(...){close(descriptor);throw;}
         put<uint64_t>(r[10],handle);io(r[9],0,1);return 0;
     }
     if(r[10]>UINT32_MAX)return 0xc0000008;
@@ -113,7 +143,7 @@ uint32_t GuestNT::fileService(const std::string &name,const uint64_t *r){
 }
 uint32_t GuestNT::sectionService(const std::string &name,const uint64_t *r) {
     constexpr uint32_t invalidHandle=0xc0000008,lengthMismatch=0xc0000004;
-    auto valid=[&](uint64_t at,uint64_t size,bool writing=true){return memory.access(at,size,writing);};
+    auto valid=[&](uint64_t at,uint64_t size,bool writing=true){return guestAccess(at,size,writing);};
     auto arg=[&](unsigned i,uint64_t &value){
         if(r[4]>UINT64_MAX-40-8*(i-4))return false;
         uint64_t at=r[4]+40+8*(i-4);if(!valid(at,8,false))return false;value=get<uint64_t>(at);return true;
@@ -140,7 +170,7 @@ uint32_t GuestNT::sectionService(const std::string &name,const uint64_t *r) {
         auto view=imageViews.upper_bound(r[2]);
         if(view==imageViews.begin())return 0xc0000019;
         --view;if(r[2]-view->first>=view->second.size)return 0xc0000019;
-        uint64_t base=view->first,size=0;
+        uint64_t base=view->first,size=0;queueCodeChange(base,view->second.size);
         uint32_t status=memory.release(base,size,0x8000);
         if(!status)imageViews.erase(view);return status;
     }
@@ -169,6 +199,8 @@ uint32_t GuestNT::sectionService(const std::string &name,const uint64_t *r) {
             if(image.machine()!=0x8664)return 0xc000007b;
             if(image.size()>64*1024*1024-*sectionBytes)return 0xc000009a;
             section=std::make_shared<ImageSection>(std::move(image),uint32_t(r[2]),uint64_t(stat.st_dev),uint64_t(stat.st_ino),sectionBytes);
+            section->graphics=source->second.basename=="win32u.dll";
+            section->vulkan=source->second.basename=="winevulkan.dll";
         } catch(const std::runtime_error &){return 0xc000007b;}
         uint32_t handle=nextSection;
         sections.emplace(handle,section);++nextSection;
@@ -208,11 +240,18 @@ uint32_t GuestNT::sectionService(const std::string &name,const uint64_t *r) {
         if(imageViews.size()>=24)return 0xc000009a;
         uint64_t base=0,size=section->image.size();
         uint32_t status=memory.allocate(base,size,0x3000,0x80);if(status)return status;
-        try {imageViews.emplace(base,ImageView{section,size});}
+        try {
+            auto logical=section->image.pageProtections(4096);logical.resize(size/4096,1);
+            imageViews.emplace(base,ImageView{section,size,std::move(logical)});
+        }
         catch(...){uint64_t releaseSize=0;memory.release(base,releaseSize,0x8000);throw;}
         // Copy the validated raw image layout. Wine performs relocations and
         // import binding itself after NtMapViewOfSection returns.
         std::memcpy(reinterpret_cast<void *>(base),section->image.bytes().data(),section->image.size());
+        // This private fixture root reserves win32u.dll for the Wine syscall DLL.
+        // Patch before making image pages read-only, retaining ordinary Wine
+        // relocation/import/DllMain initialization for the rest of the image.
+        if(section->graphics)bind(section->image,base,false);
         auto rights=section->image.pageProtections(GuestMemory::page);
         for(size_t first=0;first<rights.size();) {
             size_t last=first+1;while(last<rights.size()&&rights[last]==rights[first])++last;
@@ -221,6 +260,10 @@ uint32_t GuestNT::sectionService(const std::string &name,const uint64_t *r) {
             if(status){uint64_t released=0;memory.release(base,released,0x8000);imageViews.erase(base);return status;}
             first=last;
         }
+#ifdef WINCARRY_HOST_SMOKE
+        std::fprintf(stderr,"[WinCarry-ImageView] base=%llx size=%llx preferred=%llx\n",(unsigned long long)base,(unsigned long long)size,(unsigned long long)section->image.preferredBase());
+#endif
+        queueCodeChange(base,size);
         put<uint64_t>(r[8],base);put<uint64_t>(sizePointer,size);
         return base==section->image.preferredBase()?0:0x40000003;
     }
@@ -230,7 +273,7 @@ uint32_t GuestNT::sectionService(const std::string &name,const uint64_t *r) {
 uint32_t GuestNT::nlsService(const std::string &name,const uint64_t *r) {
     // Explicit initial guest configuration; language selection is future work.
     constexpr uint32_t lcid=0x409;
-    auto valid=[&](uint64_t at,uint64_t size,bool writing=true){return memory.access(at,size,writing);};
+    auto valid=[&](uint64_t at,uint64_t size,bool writing=true){return guestAccess(at,size,writing);};
     if(name=="NtQueryDefaultLocale") {if(!valid(r[2],4))return bad;put<uint32_t>(r[2],lcid);return 0;}
     if(name=="NtQueryDefaultUILanguage"||name=="NtQueryInstallUILanguage") {
         if(!valid(r[10],2))return bad;put<uint16_t>(r[10],uint16_t(lcid));return 0;
@@ -242,7 +285,14 @@ uint32_t GuestNT::nlsService(const std::string &name,const uint64_t *r) {
         if(r[8])return ntUnsupported;
         if(r[4]>UINT64_MAX-40||!valid(r[4]+40,8,false))return bad;
         sizePointer=get<uint64_t>(r[4]+40);output=r[9];
-        if(uint32_t(r[10])==10&&uint32_t(r[2])==0)filename="l_intl.nls";
+        if(uint32_t(r[10])==9&&uint32_t(r[2])==0)filename="sortdefault.nls";
+        else if(uint32_t(r[10])==11&&uint32_t(r[2])==20127)filename="c_20127.nls";
+        else if(uint32_t(r[10])==12&&uint32_t(r[2])==1)filename="normnfc.nls";
+        else if(uint32_t(r[10])==12&&uint32_t(r[2])==2)filename="normnfd.nls";
+        else if(uint32_t(r[10])==12&&uint32_t(r[2])==5)filename="normnfkc.nls";
+        else if(uint32_t(r[10])==12&&uint32_t(r[2])==6)filename="normnfkd.nls";
+        else if(uint32_t(r[10])==12&&uint32_t(r[2])==13)filename="normidna.nls";
+        else if(uint32_t(r[10])==10&&uint32_t(r[2])==0)filename="l_intl.nls";
         else if(uint32_t(r[10])==11&&uint32_t(r[2])==1252)filename="c_1252.nls";
         else if(uint32_t(r[10])==11&&uint32_t(r[2])==437)filename="c_437.nls";
         else return stopAt("NtGetNlsSectionPtr(type="+std::to_string(uint32_t(r[10]))+",id="+std::to_string(uint32_t(r[2]))+")");
@@ -272,6 +322,67 @@ uint32_t GuestNT::nlsService(const std::string &name,const uint64_t *r) {
     memory.setInitialProtection(base,2);nlsBytes+=size;
     put<uint64_t>(output,base);put<uint64_t>(sizePointer,uint64_t(stat.st_size));
     if(name=="NtInitializeNlsFiles")put<uint32_t>(r[2],lcid);return 0;
+}
+
+bool GuestNT::guestAccess(uint64_t address,uint64_t size,bool writing) const {
+    if(!memory.access(address,size,writing))return false;
+    for(const auto &[base,view]:imageViews)if(address>=base&&address-base<view.size) {
+        if(size>view.size-(address-base))return false;
+        size_t first=(address-base)/4096,last=(address-base+size-1)/4096;
+        for(size_t i=first;i<=last;++i) {
+            uint32_t protection=view.protections[i];
+            if(protection==1||!protection||(writing&&protection!=4&&protection!=8&&protection!=0x40&&protection!=0x80))return false;
+        }
+        break;
+    }
+    return true;
+}
+
+bool GuestNT::imageQuery(uint64_t address,uint64_t &base,uint64_t &size,uint32_t &protection) const {
+    for(const auto &[imageBase,view]:imageViews)if(address>=imageBase&&address-imageBase<view.size) {
+        size_t index=(address-imageBase)/4096,first=index,last=index+1;
+        protection=view.protections[index];
+        while(first&&view.protections[first-1]==protection)--first;
+        while(last<view.protections.size()&&view.protections[last]==protection)++last;
+        base=imageBase+first*4096;size=(last-first)*4096;return true;
+    }
+    return false;
+}
+
+uint32_t GuestNT::imageHostProtection(const std::vector<uint32_t> &rights,size_t hostPage) {
+    bool read=false,write=false,execute=false;
+    for(size_t i=hostPage*4;i<std::min(rights.size(),(hostPage+1)*4);++i) {
+        uint32_t value=rights[i];read|=value!=0&&value!=1;
+        write|=value==4||value==8||value==0x40||value==0x80;
+        execute|=value==0x10||value==0x20||value==0x40||value==0x80;
+    }
+    return execute?(write?0x80:0x20):(write?8:(read?2:1));
+}
+
+uint32_t GuestNT::protectImage(uint64_t &address,uint64_t &size,uint32_t protection,uint32_t &previous) {
+    if(protection!=1&&protection!=2&&protection!=4&&protection!=8&&protection!=0x10&&protection!=0x20&&protection!=0x40&&protection!=0x80)return ntUnsupported;
+    if(!size||address>UINT64_MAX-size||address+size>UINT64_MAX-4095)return invalid;
+    uint64_t at=address&~uint64_t(4095),end=(address+size+4095)&~uint64_t(4095);
+    for(auto &[base,view]:imageViews)if(at>=base&&at-base<view.size) {
+        if(end-base>view.size)return invalid;
+        auto updated=view.protections;
+        size_t first=(at-base)/4096,last=(end-base)/4096;
+        previous=updated[first];std::fill(updated.begin()+first,updated.begin()+last,protection);
+        size_t firstHost=first/4,lastHost=(last+3)/4;
+        for(size_t page=firstHost;page<lastHost;++page) {
+            uint64_t hostAt=base+page*GuestMemory::page,hostSize=GuestMemory::page;uint32_t old=0;
+            uint32_t status=memory.protect(hostAt,hostSize,imageHostProtection(updated,page),old);
+            if(status) {
+                for(size_t rollback=firstHost;rollback<page;++rollback) {
+                    hostAt=base+rollback*GuestMemory::page;hostSize=GuestMemory::page;
+                    if(memory.protect(hostAt,hostSize,imageHostProtection(view.protections,rollback),old))throw std::runtime_error("Image protection rollback failed");
+                }
+                return status;
+            }
+        }
+        view.protections=std::move(updated);address=at;size=end-at;return 0;
+    }
+    return invalid;
 }
 
 }

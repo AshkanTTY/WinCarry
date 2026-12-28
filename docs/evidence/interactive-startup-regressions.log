@@ -1,0 +1,324 @@
+/Users/ashkan/Codex/PC-Vulkan/build/WineStartupDiagnostic
+-- Clang version 21.0.0.21000401
+-- Has clang::preserve_all
+-- Apple platform detected — disabling jemalloc and rpmalloc
+-- xxHash build type: RELEASE
+-- Architecture: arm64
+-- {fmt} version: 12.1.0
+-- Build type: RELEASE
+CMake Warning (deprecated) at External/range-v3/CMakeLists.txt:8 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning at External/range-v3/cmake/ranges_env.cmake:92 (message):
+  [range-v3 warning]: unknown build type, defaults to release!
+Call Stack (most recent call first):
+  External/range-v3/CMakeLists.txt:24 (include)
+
+
+-- [range-v3]: C++ std=2a
+-- FEX version: 
+-- FEX commit: 1dc6ed4932bd231df1c53dd7b8043ffdee0ac34a
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/ashkan/Codex/PC-Vulkan/build/FEX-Host
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
+FEX libraries built. This does not build Wine or prove on-device execution.
+[host-smoke] RW/RX pool prepared
+[host-smoke] ARM64 native proof: passed
+[WinCarry-Module] ntdll.dll base=111380000 preferred=170000000
+[WinCarry-Module] startup.exe base=1049b0000 preferred=140000000
+[WinCarry-Module] wc_leaf.dll base=1049c0000 preferred=180000000
+[WinCarry-Module] wc_base.dll base=1049d0000 preferred=180000000
+[WinCarry-FEX] configuration initialized
+[FEX] [cpuid] ml980 PerCPUData entries=1 host cpu now=0 source=getcpu -- brand-string/hybrid leaves subscript the table with the host cpu index; indices are wrapped into range
+[WinCarry-FEX] context created
+[WinCarry-FEX] dispatcher initialized
+[FEX] [TI-IC] createthread-enter
+[FEX] [TI-IC] threadstate-alloc
+[FEX] [TI-IC] lookupcache
+[FEX] [lookup-cache] ml606 mode=l1-only alloc=16MB live=1 cumulative=1 fleet_live=16MB (full-layout would be 272MB/cache)
+[FEX] [TI-IC] decoder
+[FEX] [TI-IC] passmanager
+[FEX] [TI-IC] jitcore
+[FEX] Failed to mprotect last page of code buffer.
+[FEX] [TI-IC] jitcore-done
+[WinCarry-FEX] guest thread created
+[FEX] [ir-topo] ml599b ARMED: entry checks ON (dfe+ra, cheap backward walk), sweep=off min-ssa=2048
+[FEX] Failed to mprotect last page of code buffer.
+[WinCarry-NT] NtQueryInformationProcess -> 00000000
+[WinCarry-NT] NtQueryInformationThread -> 00000000
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] NtFreeVirtualMemory -> c0000005
+[WinCarry-NT] NtProtectVirtualMemory -> c0000005
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtFreeVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtReadFile -> 00000000
+[WinCarry-NT] NtQueryInformationFile -> 00000000
+[WinCarry-NT] NtQueryVolumeInformationFile -> 00000000
+[WinCarry-NT] NtReadFile -> c0000005
+[WinCarry-NT] NtFsControlFile -> c00000bb
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtOpenFile -> c0000022
+[WinCarry-NT] NtOpenFile -> c0000033
+[WinCarry-NT] NtOpenKey -> 00000000
+[WinCarry-NT] NtOpenKey -> c0000034
+[WinCarry-NT] NtOpenKey -> c0000005
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtOpenDirectoryObject -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtQuerySystemInformation -> 00000000
+[WinCarry-NT] NtQuerySystemInformation -> c0000004
+[WinCarry-NT] NtQuerySystemInformation -> c0000005
+[WinCarry-NT] NtQuerySystemInformation -> c0000005
+[WinCarry-NT] NtQuerySystemInformation -> 00000000
+[WinCarry-NT] NtQuerySystemInformation -> 00000000
+[WinCarry-NT] NtQuerySystemInformation -> c0000004
+[WinCarry-NT] NtOpenProcessToken -> 00000000
+[WinCarry-NT] NtQueryInformationToken -> c0000023
+[WinCarry-NT] NtQueryInformationToken -> 00000000
+[WinCarry-NT] NtQueryInformationToken -> c0000005
+[WinCarry-NT] NtQueryInformationToken -> c0000005
+[WinCarry-NT] NtOpenProcessTokenEx -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtOpenThreadTokenEx -> c000007c
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtQueryInformationToken -> c0000008
+[WinCarry-NT] NtOpenThreadToken -> c000007c
+[WinCarry-NT] NtQueryInformationToken -> 00000000
+[WinCarry-NT] NtCreateKey -> 00000000
+[WinCarry-NT] NtCreateKey -> 00000000
+[WinCarry-NT] NtCreateKey -> 00000000
+[WinCarry-NT] NtSetValueKey -> 00000000
+[WinCarry-NT] NtQueryValueKey -> 00000000
+[WinCarry-NT] NtQueryValueKey -> c0000023
+[WinCarry-NT] NtQueryValueKey -> 80000005
+[WinCarry-NT] NtQueryValueKey -> c0000005
+[WinCarry-NT] NtSetValueKey -> c0000005
+[WinCarry-NT] NtQueryValueKey -> 00000000
+[WinCarry-NT] NtSetValueKey -> 00000000
+[WinCarry-NT] NtQueryValueKey -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtQueryInformationProcess -> 00000000
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtFreeVirtualMemory -> 00000000
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtQuerySection -> 00000000
+[WinCarry-NT] NtQuerySection -> c0000004
+[WinCarry-NT] NtQuerySection -> c0000005
+[WinCarry-ImageView] base=104a30000 size=4000 preferred=180000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-ImageView] base=104e00000 size=4000 preferred=180000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtAreMappedFilesTheSame -> 00000000
+[WinCarry-NT] NtAreMappedFilesTheSame -> c00000d4
+[WinCarry-NT] NtAreMappedFilesTheSame -> c0000141
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtQueryInformationProcess -> c0000005
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> c0000019
+[WinCarry-NT] NtQuerySection -> c0000008
+[WinCarry-NT] NtOpenFile -> 00000000
+[WinCarry-NT] NtCreateSection -> 00000000
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-ImageView] base=104a30000 size=4000 preferred=180000000
+[WinCarry-NT] NtMapViewOfSection -> 40000003
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> 00000000
+[WinCarry-NT] NtQueryVirtualMemory -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtInitializeNlsFiles -> c0000005
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] NtUnmapViewOfSection -> 00000000
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] NtGetNlsSectionPtr -> 00000000
+[WinCarry-NT] NtQueryDefaultLocale -> 00000000
+[WinCarry-NT] NtQueryDefaultUILanguage -> 00000000
+[WinCarry-NT] NtGetNextThread -> 00000000
+[WinCarry-NT] NtQueryInformationThread -> 00000000
+[WinCarry-NT] NtGetNextThread -> 8000001a
+[WinCarry-NT] NtClose -> 00000000
+[WinCarry-NT] NtQueryInformationThread -> c0000008
+[WinCarry-NT] NtQueryInformationProcess -> 00000000
+[WinCarry-NT] NtQueryInformationProcess -> c0000004
+[WinCarry-NT] NtQueryInformationProcess -> c0000005
+[WinCarry-NT] NtAllocateVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtProtectVirtualMemory -> 00000000
+[WinCarry-NT] NtFreeVirtualMemory -> 00000000
+[WinCarry-NT] NtQuerySystemInformation -> 00000000
+[WinCarry-NT] NtQuerySystemInformation -> c0000004
+[WinCarry-NT] NtQueryInformationProcess -> 00000000
+[WinCarry-NT] NtQuerySystemInformation -> 00000000
+[WinCarry-FEX] guest execution returned
+[WinCarry-FEX] guest RAX=42 RIP=1049f02b3
+[WinCarry-FEX] configuration initialized
+[FEX] [cpuid] ml980 PerCPUData entries=1 host cpu now=0 source=getcpu -- brand-string/hybrid leaves subscript the table with the host cpu index; indices are wrapped into range
+[WinCarry-FEX] context created
+[WinCarry-FEX] dispatcher initialized
+[FEX] [TI-IC] createthread-enter
+[FEX] [TI-IC] threadstate-alloc
+[FEX] [TI-IC] lookupcache
+[FEX] [lookup-cache] ml606 mode=l1-only alloc=16MB live=1 cumulative=2 fleet_live=16MB (full-layout would be 272MB/cache)
+[FEX] [TI-IC] decoder
+[FEX] [TI-IC] passmanager
+[FEX] [TI-IC] jitcore
+[FEX] Failed to mprotect last page of code buffer.
+[FEX] [TI-IC] jitcore-done
+[WinCarry-FEX] guest thread created
+[FEX] Failed to mprotect last page of code buffer.
+[WinCarry-FEX] guest execution returned
+[WinCarry-FEX] guest RAX=42 RIP=104980000
+[WinCarry-FEX] configuration initialized
+[FEX] [cpuid] ml980 PerCPUData entries=1 host cpu now=0 source=getcpu -- brand-string/hybrid leaves subscript the table with the host cpu index; indices are wrapped into range
+[WinCarry-FEX] context created
+[WinCarry-FEX] dispatcher initialized
+[FEX] [TI-IC] createthread-enter
+[FEX] [TI-IC] threadstate-alloc
+[FEX] [TI-IC] lookupcache
+[FEX] [lookup-cache] ml606 mode=l1-only alloc=16MB live=1 cumulative=3 fleet_live=16MB (full-layout would be 272MB/cache)
+[FEX] [TI-IC] decoder
+[FEX] [TI-IC] passmanager
+[FEX] [TI-IC] jitcore
+[FEX] Failed to mprotect last page of code buffer.
+[FEX] [TI-IC] jitcore-done
+[WinCarry-FEX] guest thread created
+[FEX] Failed to mprotect last page of code buffer.
+[WinCarry-FEX] guest execution returned
+[WinCarry-FEX] guest RAX=42 RIP=104980000
+Wine startup result: 42 (PE startup, TLS, DLL lifecycle, Wine heap and file tests passed; full Wine initialization unavailable)
+startup-final 0 Wine startup result: 42 (PE startup, TLS, DLL lifecycle, Wine heap and file tests passed; full Wine initialization unavailable)
+startup-rollback 0 Wine startup result: 42 (DLL attach-failure rollback passed)
+startup-protected-stop 5 Wine startup result: -1 (Wine startup stopped at unsupported service: NtDeleteKey)
+startup-unix-stop 5 Wine startup result: -1 (Wine startup stopped at unsupported service: WineUnixCall(code=61166))
+startup-system-stop 5 Wine startup result: -1 (Wine startup stopped at unsupported service: NtQuerySystemInformation(class=4294967295))
+wine-loader-full 5 Wine startup result: -1 (Wine process exited with code 3221225781)
+wine-loader-base 0 Wine startup result: 42 (Wine loader initialized, Win32 console exited 42; general Windows runtime unavailable)
+wine-console-early-halt 5 Wine startup result: -1 (Wine console did not reach verified process exit)
+wine-console-bad-context 5 Wine startup result: -1 (Wine startup stopped at unsupported service: NtContinue unsupported initial context flags)
+wine-console-bad-rip 5 Wine startup result: -1 (Wine startup stopped at unsupported service: NtContinue initial context mismatch)
+wine-console-zero-exit 5 Wine startup result: -1 (Wine process exited with code 0)
+startup-section-quota 0 Wine startup result: 42 (PE startup, TLS, DLL lifecycle, Wine heap and file tests passed; full Wine initialization unavailable)
+startup-special-files 0 Wine startup result: 42 (PE startup, TLS, DLL lifecycle, Wine heap and file tests passed; full Wine initialization unavailable)

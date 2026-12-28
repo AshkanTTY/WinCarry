@@ -20,8 +20,8 @@ for exe,mode,label,expected in [('startup.exe',0,'startup-final',0),('startup-fa
     if result.returncode!=expected:raise RuntimeError(f'{label} failed: see {path}')
     if expected:
         service={'startup-protected-stop':'NtDeleteKey','startup-unix-stop':'WineUnixCall(code=61166)',
-                 'startup-system-stop':'NtQuerySystemInformation(class=4294967295)','wine-loader-full':'NtTerminateProcess'}[label]
-        if f'unsupported service: {service}' not in output:raise RuntimeError(f'{label} did not stop at the recorded unsupported service {service}')
+                 'startup-system-stop':'NtQuerySystemInformation(class=4294967295)','wine-loader-full':'process exit'}[label]
+        if label!='wine-loader-full' and f'unsupported service: {service}' not in output:raise RuntimeError(f'{label} did not stop at the recorded unsupported service {service}')
         if label=='wine-loader-full' and 'could not load kernel32.dll, status c0000135' not in output:
             raise RuntimeError('full loader stopped for a reason other than the recorded missing kernel32')
 
@@ -32,12 +32,23 @@ if (root/'build/WineBaseDLLs/kernel32.dll').exists():
         for dll in (root/'build/WineBaseDLLs').glob('*.dll'):shutil.copyfile(dll,directory/dll.name)
         path=root/'build/wine-loader-base.log'
         with path.open('w') as out:
-            result=subprocess.run([base[0],str(directory),'startup.exe',str(root/'Dependencies/Wine/nls'),
+            result=subprocess.run([base[0],str(directory),'wine-console.exe',str(root/'Dependencies/Wine/nls'),
                 str(root/'build/WineServer-macos/storage'),'1','startup'],stdout=out,stderr=subprocess.STDOUT,timeout=20)
         output=path.read_text()
-        if result.returncode!=5 or 'unsupported service: NtGetNextThread' not in output:
+        if result.returncode!=0 or 'Win32 console exited 42' not in output:
             raise RuntimeError(f'base loader boundary changed: see {path}')
         print('wine-loader-base',result.returncode,output.splitlines()[-1],flush=True)
+        for exe,mode,label,reason in [('wine-console.exe',3,'wine-console-early-halt','did not reach verified process exit'),
+            ('wine-console.exe',4,'wine-console-bad-context','NtContinue unsupported initial context flags'),
+            ('wine-console.exe',5,'wine-console-bad-rip','NtContinue initial context mismatch'),
+            ('wine-console-zero.exe',1,'wine-console-zero-exit','Wine process exited with code 0')]:
+            path=root/'build'/f'{label}.log'
+            with path.open('w') as out:
+                result=subprocess.run([base[0],str(directory),exe,str(root/'Dependencies/Wine/nls'),
+                    str(root/'build/WineServer-macos/storage'),str(mode),'startup'],stdout=out,stderr=subprocess.STDOUT,timeout=20)
+            output=path.read_text()
+            if result.returncode!=5 or reason not in output:raise RuntimeError(f'{label} false acceptance or wrong failure: see {path}')
+            print(label,result.returncode,output.splitlines()[-1],flush=True)
         path=root/'build/startup-section-quota.log'
         with path.open('w') as out:
             result=subprocess.run([base[0],str(directory),'startup-quota.exe',str(root/'Dependencies/Wine/nls'),

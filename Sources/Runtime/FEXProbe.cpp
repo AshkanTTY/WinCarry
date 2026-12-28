@@ -109,12 +109,25 @@ class SmokeSyscalls final : public FEXCore::HLE::SyscallHandler {
     WCGuestService service;
     void *opaque;
     uint64_t escapeStack;
+    WCGuestExecutable executable;
+    WCGuestCodeChange codeChange;
 public:
     bool unsupportedCall = false;
-    SmokeSyscalls(const WCGuestRange *input, size_t count, WCGuestService callback, void *user, uint64_t escape) : ranges(input), rangeCount(count), service(callback), opaque(user), escapeStack(escape) { OSABI = FEXCore::HLE::SyscallOSABI::OS_GENERIC; }
+    SmokeSyscalls(const WCGuestRange *input, size_t count, WCGuestService callback, void *user, uint64_t escape, WCGuestExecutable query, WCGuestCodeChange changes) : ranges(input), rangeCount(count), service(callback), opaque(user), escapeStack(escape),executable(query),codeChange(changes) { OSABI = FEXCore::HLE::SyscallOSABI::OS_GENERIC; }
     uint64_t HandleSyscall(FEXCore::Core::CpuStateFrame *frame, FEXCore::HLE::SyscallArguments *) override {
         if (!service) { unsupportedCall = true; return uint64_t(-1); }
         uint32_t status = service(opaque, frame->State.gregs[0], frame->State.gregs);
+        if(codeChange) {
+            try {
+                WCGuestRange change{};
+                while(codeChange(opaque,&change)) {
+                    if(!activeExecution.context||!activeExecution.thread||!change.size||change.base>UINT64_MAX-change.size)throw std::runtime_error("Invalid code change");
+                    std::unique_lock lock(activeExecution.context->GetCodeInvalidationMutex());
+                    activeExecution.context->InvalidateCodeBuffersCodeRange(change.base,change.size);
+                    activeExecution.context->InvalidateThreadCachedCodeRange(activeExecution.thread,change.base,change.size);
+                }
+            } catch(...) {unsupportedCall=true;status=service(opaque,0,frame->State.gregs);}
+        }
         if (escapeStack && status == 0xc0000002) { unsupportedCall = true; frame->State.gregs[4] = escapeStack; }
         frame->State.gregs[0] = status;
         return status;
@@ -123,6 +136,9 @@ public:
         for (size_t i = 0; i < rangeCount; ++i)
             if (address >= ranges[i].base && address - ranges[i].base < ranges[i].size)
                 return {ranges[i].base, ranges[i].size, false};
+        WCGuestRange range{};int writable=0;
+        if(executable&&executable(opaque,address,&range,&writable)&&range.size&&range.base<=address&&
+           range.base<=UINT64_MAX-range.size&&address-range.base<range.size)return {range.base,range.size,writable!=0};
         return {address, 0, false};
     }
     std::optional<FEXCore::ExecutableFileSectionInfo> LookupExecutableFileSection(FEXCore::Core::InternalThreadState *, uint64_t) override {
@@ -225,7 +241,7 @@ int wc_fex_execute_environment(const WCGuestEntry *initial, const WCGuestRange *
     features.CPUMIDRs.push_back(0);
     // Conservative feature set for the A15 smoke test; this is not a game CPU profile.
     FEXCore::SignalDelegator signals;
-    SmokeSyscalls syscalls(ranges, count, service, opaque, initial->escapeStack);
+    SmokeSyscalls syscalls(ranges, count, service, opaque, initial->escapeStack,initial->executable,initial->codeChange);
     auto context = FEXCore::Context::Context::CreateNewContext(features);
     std::fprintf(stderr, "[WinCarry-FEX] context created\n");
     context->SetSignalDelegator(&signals);

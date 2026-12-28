@@ -2,9 +2,17 @@
 
 An original iOS launcher for locally running licensed Windows games, with original iOS host integration. Test hardware: iPhone 13 Pro Max, A15, 6 GB RAM. First game target: Drunken Goddess Reflux, Steam app 4150720.
 
-**Steam and Windows games do not run yet.** FEX's native iOS libraries now build and link into the physical-device app. An original x64 smoke adapter and native JIT diagnostic are present. Wine's ARM64 ntdll DLL is now built and bundled. Our own PE loader runs an original Windows ARM64 diagnostic against its memory API on the physical iPhone. FEX now runs an original x64 Windows program calling Wine code and server-backed NT event services on the phone. Normal Windows process/DLL initialization, broad API coverage, scheduling, display, input, and audio remain unfinished.
+**Steam and Windows games do not run yet.** FEX's native iOS libraries now build and link into the physical-device app. An original x64 smoke adapter and native JIT diagnostic are present. Wine's ARM64 ntdll DLL is now built and bundled. Our own PE loader runs an original Windows ARM64 diagnostic against its memory API on the physical iPhone. FEX now runs an original x64 Windows program calling Wine code and server-backed NT event services on the phone. A normal Wine-loaded Win32 console program now passes on the Mac and iPhone, exiting 42. Broad API coverage, process scheduling, display, input, and audio remain unfinished.
 
 The UI and host adapter are original. Credited Wine/FEX library ports are direct dependencies; no other launcher's app, UI, or host runtime is included.
+
+**Direct3D/process continuation verified on iPhone:** native MoltenVK GPU clear/readback passes, expanded Wine process services pass, and actual DXVK startup reaches the missing Windows Vulkan driver and stops cleanly. [Three tests, zero failures](docs/evidence/iPhone-direct3d-process-tests.json). [GPU screen](docs/evidence/iPhone-vulkan-screen.png), [DXVK startup screen](docs/evidence/iPhone-direct3d-boundary-screen.png), [implementation and limits](docs/DIRECT3D_PROCESS.md). Direct3D rendering and Steam remain unavailable; the Windows Vulkan bridge, compatible graphics feature path and further process support are unfinished.
+
+**Interactive GUI + GPU test verified on iPhone:** Wine creates a parent/custom child window, actual touch and keyboard text reach its procedure, and original Metal kernels execute GDI fill/copy while a Metal view presents the result. **Run interactive Windows GUI + Metal test** passes alongside cancel/restart: [two tests, zero failures](docs/evidence/iPhone-interactive-tests.json). [Screen](docs/evidence/iPhone-interactive-screen.png), [scope](docs/INTERACTIVE_GPU.md). This is Metal GDI/presentation; Direct3D, general Windows GUI and Steam remain unavailable.
+
+**First Windows window verified on iPhone:** Wine user32 creates an actual popup, its window procedure and message loop run through FEX, and our original software display path delivers a live frame inside WinCarry. The new **Run Wine window/display test** passes: [one device test, zero failures](docs/evidence/iPhone-Wine-window-tests.json). [Screenshot](docs/evidence/iPhone-Wine-window-screen.png), [implementation and limits](docs/WINDOWING.md). This fixed window is an early GUI milestone; Steam, general Windows GUI, input/audio and accelerated graphics remain unavailable.
+
+The first **Wine software bitmap test** now passes on the iPhone: a Windows executable calls Wine win32u through FEX, draws through our original bounded software graphics boundary, and displays the captured bitmap in System. The expanded console also verifies real event queries and handle duplication. [Two final device tests passed](docs/evidence/iPhone-Wine-graphics-services-tests.json); [graphics details and limits](docs/SOFTWARE_GRAPHICS.md). Actual Windows windows/display integration and accelerated graphics remain unfinished.
 
 ## Manual installers and shortcuts
 
@@ -29,7 +37,7 @@ The corrected diagnostic has passed on the physical iPhone: native JIT verified 
 
 **Run Wine PE loader test** in System loads the bundled Wine DLL and original Windows ARM64 executable. It passed on the iPhone, calling Wine's RtlCompareMemory and returning 42. The newer **Run Wine process/server + x64 test** connects FEX, an AMD64 Wine DLL, and embedded Wine server event services; it passes on the iPhone. General Windows process startup remains unavailable. See [Wine host details](docs/WINE_HOST.md) and [device report](docs/evidence/iPhone-Wine-loader-passed.json).
 
-**Run process/DLL startup test** adds an original TEB/PEB/TLS environment and dependency startup/rollback workload. It passes on the Mac and iPhone with real Wine heap calls, confined file reads, and Wine key/directory opens. Wine's own loader remains incomplete and currently stops at `NtQuerySystemInformation`; this does not enable Steam.
+**Run process/DLL startup test** adds an original TEB/PEB/TLS environment and dependency startup/rollback workload. It passes on the Mac and iPhone with real Wine heap calls, confined file reads, and Wine key/directory opens. The separate **Run Wine Win32 console test** uses Wine's own loader and directly built kernel32/kernelbase DLLs. It passes on the Mac and iPhone; [two physical tests passed](docs/evidence/iPhone-Wine-console-tests.json). General Windows/Steam launch remains unavailable. See the [completion roadmap](docs/ROADMAP.md).
 
 ## Build
 
@@ -39,6 +47,7 @@ Requires Xcode, Python 3, CMake, Ninja, XcodeGen, Bison 3+, and the pinned macOS
     python3 tools/build_runtime.py fex
     python3 tools/build_wine.py probe
     python3 tools/build_wine.py x64
+    python3 tools/build_wine.py base
     python3 tools/build_wine_server.py ios
     python3 tools/build_startup_probe.py
     xcodegen generate

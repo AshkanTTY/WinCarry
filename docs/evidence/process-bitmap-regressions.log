@@ -1,0 +1,6 @@
+/Users/ashkan/Codex/PC-Vulkan/build/WineGraphicsDiagnostic
+wine-graphics 0 Wine graphics result: 42 (Wine software bitmap rendered; windows and Steam remain unavailable)
+graphics-no-flush 5 Wine graphics result: -1 (Wine graphics test did not capture a flushed DIB)
+graphics-wrong-exit 5 Wine graphics result: -1 (Wine process exited with code 0)
+graphics-unknown 5 Wine graphics result: -1 (Wine startup stopped at unsupported service: NtGdiGetDeviceCaps)
+Captured pixels: dimensions, clipping, orientation, stride, colors and copy verified
